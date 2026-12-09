@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empirical Formula Calculator from Percent or Mass</title>
+<meta name="claude:search" content="A free empirical formula calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. Dark blue title band with white panels and magenta results.">
+<meta name="description" content="Turn percentage composition or masses into the empirical formula, and the molecular formula if you know the molar mass. Shows the full table of working.">
+<link rel="canonical" href="https://muhammadamjadsci-coder.github.io/empirical-formula-calculator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Muhammad Amjad">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calculium">
+<meta property="og:title" content="Empirical Formula Calculator from Percent or Mass">
+<meta property="og:description" content="Turn percentage composition or masses into the empirical formula, and the molecular formula if you know the molar mass. Shows the full table of working.">
+<meta property="og:url" content="https://muhammadamjadsci-coder.github.io/empirical-formula-calculator.html">
+<meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Empirical Formula Calculator", "url": "https://muhammadamjadsci-coder.github.io/empirical-formula-calculator.html", "description": "Turn percentage composition or masses into the empirical formula, and the molecular formula if you know the molar mass. Shows the full table of working.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-10"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "School, O Level and A Level", "item": "https://muhammadamjadsci-coder.github.io/#school"}, {"@type": "ListItem", "position": 3, "name": "Empirical formula", "item": "https://muhammadamjadsci-coder.github.io/empirical-formula-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if my percentages do not add up to 100?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one element was not measured, very often oxygen. Its percentage is 100 minus the sum of the others. Add it as another row."}}, {"@type": "Question", "name": "How do I use combustion analysis data?", "acceptedAnswer": {"@type": "Answer", "text": "First turn the masses of CO₂ and H₂O into masses of C and H. Mass of C = mass of CO₂ × 12.01 ÷ 44.01. Mass of H = mass of H₂O × 2.016 ÷ 18.02. Then enter those masses."}}, {"@type": "Question", "name": "How close to a whole number is close enough?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator accepts values within 0.1 of a whole number. Further than that, it multiplies all ratios to get whole numbers."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Calculium home"><span class="el">Cc</span>Calculium</a>
+<nav class="nav" aria-label="Main"><a href="index.html#school">School tools</a><a href="index.html#lab">Research tools</a><a href="about.html">About</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="crumbs"><a href="index.html">Calculium</a> › <a href="index.html#school">School, O Level and A Level</a> › Empirical formula</p>
+<h1>Empirical Formula Calculator</h1>
+<p>Turn percentage composition or masses into the simplest whole-number formula. Add the molar mass to get the molecular formula too.</p>
+</div></section>
+<div class="wrap"><section class="tool" aria-label="Calculator">
+<form class="inputs" id="f" autocomplete="off">
+  <div class="row">
+    <div><label for="kind">My data are</label><select id="kind"><option value="pct">Percent by mass (%)</option><option value="g">Masses in grams (g)</option></select></div>
+    <div><label for="mr">Molar mass, optional (g/mol)</label><input id="mr" value="180" inputmode="decimal"></div>
+  </div>
+  <p class="hint" style="margin:-4px 0 12px">Add the molar mass to also get the molecular formula.</p>
+  <div id="rows"></div>
+  <div class="btns"><button class="btn ghost" type="button" id="add">+ Add element</button><button class="btn">Calculate</button></div>
+</form>
+<div class="out" aria-live="polite"><div id="out"></div></div>
+</section></div>
+<div class="wrap article">
+<article>
+<h2>How to use this calculator</h2>
+<ol><li>Choose whether your data are percentages or masses in grams.</li>
+<li>Enter each element symbol and its amount. Add rows if you need more.</li>
+<li>Optional: enter the molar mass to get the molecular formula.</li></ol>
+<h2>Empirical formula and molecular formula</h2>
+<p>The empirical formula is the simplest whole-number ratio of atoms. Glucose has the molecular formula C₆H₁₂O₆, but its atoms are in the ratio 1 : 2 : 1, so its empirical formula is CH₂O. The molecular formula is always a whole-number multiple of the empirical formula.</p>
+<h2>The method in four steps</h2>
+<ol><li>Divide each mass (or %) by the element's A<sub>r</sub> to get moles.</li>
+<li>Divide every mole value by the smallest one.</li>
+<li>If a ratio ends in .5, .33, .25 or .2, multiply all of them by 2, 3, 4 or 5.</li>
+<li>Round to whole numbers and write the formula.</li></ol>
+<div class="scroll"><table><thead><tr><th>Ratio ends in</th><th>Multiply all by</th><th>Example</th></tr></thead><tbody>
+<tr><td>.5</td><td>2</td><td>1 : 1.5 → 2 : 3</td></tr><tr><td>.33 or .67</td><td>3</td><td>1 : 1.33 → 3 : 4</td></tr><tr><td>.25 or .75</td><td>4</td><td>1 : 1.25 → 4 : 5</td></tr><tr><td>.2</td><td>5</td><td>1 : 1.2 → 5 : 6</td></tr></tbody></table></div>
+<h2>Worked example</h2>
+<div class="example"><p>A compound has 40.0% C, 6.7% H and 53.3% O, and M = 180 g/mol.</p>
+<ul><li>Moles: C 40.0 ÷ 12.01 = 3.33; H 6.7 ÷ 1.008 = 6.65; O 53.3 ÷ 16.00 = 3.33</li><li>Divide by 3.33: C 1, H 2.00, O 1</li><li>Empirical formula: <b>CH₂O</b>, M = 30.03 g/mol</li><li>180 ÷ 30.03 = 6, so the molecular formula is <b>C₆H₁₂O₆</b></li></ul></div>
+<h2>Frequently asked questions</h2>
+<details><summary>What if my percentages do not add up to 100?</summary><p>Usually one element was not measured, very often oxygen. Its percentage is 100 minus the sum of the others. Add it as another row.</p></details><details><summary>How do I use combustion analysis data?</summary><p>First turn the masses of CO₂ and H₂O into masses of C and H. Mass of C = mass of CO₂ × 12.01 ÷ 44.01. Mass of H = mass of H₂O × 2.016 ÷ 18.02. Then enter those masses.</p></details><details><summary>How close to a whole number is close enough?</summary><p>The calculator accepts values within 0.1 of a whole number. Further than that, it multiplies all ratios to get whole numbers.</p></details>
+</article>
+<aside><div class="card">
+<h2>About this tool</h2>
+<p style="margin:0;font-size:15.5px">Free, no sign-up, and it works on phones. Your numbers stay in your browser. Every formula is written out so you can check the answer, and the working is laid out the way examiners and reviewers like to see it.</p>
+<div class="author"><span class="el">MA</span><div>Made and checked by <a href="about.html">Muhammad Amjad</a>, M.Phil. Physical Chemistry, chemistry teacher for 8 years.</div></div>
+<p style="font-size:14px;color:var(--muted);margin:12px 0 0">Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
+</div></aside>
+</div>
+<section class="wrap related" aria-label="Related calculators"><h2 style="font-size:24px;margin:10px 0 14px">More calculators</h2><div class="tiles"><a class="tile" href="molar-mass-calculator.html"><i>1</i><b>M</b><span>Molar mass</span><small>Any formula, with % composition</small></a><a class="tile" href="moles-calculator.html"><i>2</i><b>n</b><span>Moles</span><small>Mass, solution, gas or particles</small></a><a class="tile" href="molarity-calculator.html"><i>3</i><b>c</b><span>Molarity</span><small>Concentration and mass to weigh</small></a><a class="tile" href="dilution-calculator.html"><i>4</i><b>V₁</b><span>Dilution</span><small>C₁V₁ = C₂V₂ with a recipe</small></a><a class="tile" href="percent-yield-calculator.html"><i>5</i><b>%</b><span>Percentage yield</span><small>And theoretical yield from the equation</small></a><a class="tile r" href="scherrer-equation-calculator.html"><i>9</i><b>D</b><span>Scherrer XRD size</span><small>Crystallite size, strain, W–H plot</small></a></div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="color:#fff;font-size:17px">Calculium</b><br>Free chemistry calculators that show the working.<br>Everything runs in your browser. Nothing you type is sent anywhere.</div>
+<nav aria-label="School tools"><a href="molar-mass-calculator.html">Molar mass</a><a href="moles-calculator.html">Moles</a><a href="molarity-calculator.html">Molarity</a><a href="dilution-calculator.html">Dilution</a><a href="percent-yield-calculator.html">Percentage yield</a><a href="empirical-formula-calculator.html">Empirical formula</a><a href="ph-calculator.html">pH</a><a href="ideal-gas-law-calculator.html">Ideal gas law</a></nav>
+<nav aria-label="Research tools"><a href="scherrer-equation-calculator.html">Scherrer XRD size</a><a href="bragg-law-calculator.html">Bragg's law</a><a href="tauc-plot-band-gap-calculator.html">Tauc band gap</a><a href="specific-capacitance-calculator.html">Specific capacitance</a><a href="photocatalytic-degradation-calculator.html">Photocatalytic degradation</a></nav>
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<div style="flex-basis:100%">© 2026 Calculium · Made by Muhammad Amjad. Last updated 2026-12-10.</div>
+</div></footer>
+<script src="assets/core.js"></script>
+<script src="assets/tools/empirical.js"></script>
+</body>
+</html>

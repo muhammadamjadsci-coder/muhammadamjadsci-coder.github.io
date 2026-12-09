@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pH Calculator: Strong and Weak Acids, Bases and Buffers</title>
+<meta name="claude:search" content="A free ph calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. Dark blue title band with white panels and magenta results.">
+<meta name="description" content="Calculate pH for strong acids and bases, weak acids from Ka or pKa, and buffers. Convert between pH, pOH, [H+] and [OH-]. Shows each step.">
+<link rel="canonical" href="https://muhammadamjadsci-coder.github.io/ph-calculator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Muhammad Amjad">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calculium">
+<meta property="og:title" content="pH Calculator: Strong and Weak Acids, Bases and Buffers">
+<meta property="og:description" content="Calculate pH for strong acids and bases, weak acids from Ka or pKa, and buffers. Convert between pH, pOH, [H+] and [OH-]. Shows each step.">
+<meta property="og:url" content="https://muhammadamjadsci-coder.github.io/ph-calculator.html">
+<meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "pH Calculator", "url": "https://muhammadamjadsci-coder.github.io/ph-calculator.html", "description": "Calculate pH for strong acids and bases, weak acids from Ka or pKa, and buffers. Convert between pH, pOH, [H+] and [OH-]. Shows each step.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-10"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "School, O Level and A Level", "item": "https://muhammadamjadsci-coder.github.io/#school"}, {"@type": "ListItem", "position": 3, "name": "pH", "item": "https://muhammadamjadsci-coder.github.io/ph-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a strong base use 14 − pOH?", "acceptedAnswer": {"@type": "Answer", "text": "Water always has [H⁺] × [OH⁻] = 1.00 × 10⁻¹⁴ at 25 °C. Taking −log of both sides gives pH + pOH = 14."}}, {"@type": "Question", "name": "When is the weak acid shortcut not accurate?", "acceptedAnswer": {"@type": "Answer", "text": "The shortcut assumes very little of the acid ionises. If more than about 5% ionises, use the exact answer, which the calculator also shows."}}, {"@type": "Question", "name": "Does temperature change pH?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kw changes with temperature, so neutral water is not always pH 7. At 50 °C, neutral water has a pH of about 6.6. This calculator uses 25 °C."}}, {"@type": "Question", "name": "How is H2SO4 treated?", "acceptedAnswer": {"@type": "Answer", "text": "Choosing \"2\" treats both H⁺ as fully released, as most exam questions do. In reality the second H⁺ is only partly released."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Calculium home"><span class="el">Cc</span>Calculium</a>
+<nav class="nav" aria-label="Main"><a href="index.html#school">School tools</a><a href="index.html#lab">Research tools</a><a href="about.html">About</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="crumbs"><a href="index.html">Calculium</a> › <a href="index.html#school">School, O Level and A Level</a> › pH</p>
+<h1>pH Calculator</h1>
+<p>Calculate the pH of strong acids and bases, weak acids from Ka, and buffer solutions, or convert between pH, pOH, [H⁺] and [OH⁻].</p>
+</div></section>
+<div class="wrap"><section class="tool" aria-label="Calculator">
+<form class="inputs" id="f" autocomplete="off">
+  <div class="tabs" role="tablist" id="tb">
+    <button type="button" role="tab" aria-selected="true" aria-controls="p-s">Strong acid or base</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-w">Weak acid</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-b">Buffer</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-c">Convert</button>
+  </div>
+  <div class="pane" id="p-s">
+    <div class="row">
+      <div><label for="s-t">Type</label><select id="s-t"><option value="a">Strong acid (HCl, HNO₃, H₂SO₄)</option><option value="b">Strong base (NaOH, KOH, Ba(OH)₂)</option></select></div>
+      <div><label for="s-c">Concentration (mol/dm³)</label><input id="s-c" value="0.0100" inputmode="decimal"></div>
+      <div><label for="s-n">H⁺ or OH⁻ per formula</label><select id="s-n"><option value="1">1 (HCl, NaOH)</option><option value="2">2 (H₂SO₄, Ba(OH)₂)</option></select></div>
+    </div>
+  </div>
+  <div class="pane" id="p-w" hidden>
+    <div class="row">
+      <div><label for="w-c">Acid concentration (mol/dm³)</label><input id="w-c" value="0.100" inputmode="decimal"></div>
+      <div><label for="w-k">K<sub>a</sub> (mol/dm³)</label><input id="w-k" value="1.74e-5" inputmode="decimal"></div>
+      <div><label for="w-p">or pK<sub>a</sub></label><input id="w-p" inputmode="decimal"></div>
+    </div>
+    <p class="hint">Ethanoic acid: K<sub>a</sub> = 1.74 × 10⁻⁵ (type 1.74e-5), pK<sub>a</sub> = 4.76.</p>
+  </div>
+  <div class="pane" id="p-b" hidden>
+    <div class="row">
+      <div><label for="b-p">pK<sub>a</sub> of the weak acid</label><input id="b-p" value="4.76" inputmode="decimal"></div>
+      <div><label for="b-k">or K<sub>a</sub></label><input id="b-k" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="b-a">[HA], acid (mol/dm³ or mol)</label><input id="b-a" value="0.100" inputmode="decimal"></div>
+      <div><label for="b-s">[A⁻], salt (mol/dm³ or mol)</label><input id="b-s" value="0.200" inputmode="decimal"></div>
+    </div>
+  </div>
+  <div class="pane" id="p-c" hidden>
+    <div class="row">
+      <div><label for="c-k">I know the</label><select id="c-k"><option value="ph">pH</option><option value="poh">pOH</option><option value="h">[H⁺] (mol/dm³)</option><option value="oh">[OH⁻] (mol/dm³)</option></select></div>
+      <div><label for="c-v">Value</label><input id="c-v" value="3.50" inputmode="decimal"></div>
+    </div>
+  </div>
+  <p class="hint">All values assume 25 °C, where K<sub>w</sub> = 1.00 × 10⁻¹⁴ and pH + pOH = 14.</p>
+  <div class="btns"><button class="btn">Calculate</button></div>
+</form>
+<div class="out" aria-live="polite"><div id="out"></div></div>
+</section></div>
+<div class="wrap article">
+<article>
+<h2>How to use this calculator</h2>
+<ol><li>Pick the kind of solution: strong acid or base, weak acid, buffer, or a plain conversion.</li>
+<li>Enter the values. Big and small numbers can be typed like 1.74e-5.</li></ol>
+<h2>What pH means</h2>
+<p>pH is a short way to write the concentration of H⁺ ions. The scale is a log scale: each step of 1 pH is a 10-fold change. A solution of pH 3 has ten times more H⁺ than one of pH 4.</p>
+<div class="formula">pH = −log[H⁺] &nbsp;&nbsp; pOH = −log[OH⁻] &nbsp;&nbsp; pH + pOH = 14 (at 25 °C)</div>
+<div class="formula">Weak acid: [H⁺] = √(K<sub>a</sub> × c) &nbsp;&nbsp; Buffer: pH = pK<sub>a</sub> + log([A⁻] ÷ [HA])</div>
+<h2>Worked examples</h2>
+<div class="example"><p><b>Strong acid:</b> 0.0100 mol/dm³ HCl. [H⁺] = 0.0100, so pH = −log(0.0100) = <b>2.00</b>.</p></div>
+<div class="example"><p><b>Strong base:</b> 0.0100 mol/dm³ NaOH. pOH = 2.00, so pH = 14 − 2.00 = <b>12.00</b>.</p></div>
+<div class="example"><p><b>Weak acid:</b> 0.100 mol/dm³ ethanoic acid, K<sub>a</sub> = 1.74 × 10⁻⁵. [H⁺] = √(1.74 × 10⁻⁵ × 0.100) = 1.32 × 10⁻³, so pH = <b>2.88</b>.</p></div>
+<div class="example"><p><b>Buffer:</b> 0.100 mol/dm³ ethanoic acid with 0.200 mol/dm³ sodium ethanoate, pK<sub>a</sub> = 4.76. pH = 4.76 + log(2) = <b>5.06</b>.</p></div>
+<h2>Frequently asked questions</h2>
+<details><summary>Why does a strong base use 14 − pOH?</summary><p>Water always has [H⁺] × [OH⁻] = 1.00 × 10⁻¹⁴ at 25 °C. Taking −log of both sides gives pH + pOH = 14.</p></details><details><summary>When is the weak acid shortcut not accurate?</summary><p>The shortcut assumes very little of the acid ionises. If more than about 5% ionises, use the exact answer, which the calculator also shows.</p></details><details><summary>Does temperature change pH?</summary><p>Yes. Kw changes with temperature, so neutral water is not always pH 7. At 50 °C, neutral water has a pH of about 6.6. This calculator uses 25 °C.</p></details><details><summary>How is H2SO4 treated?</summary><p>Choosing "2" treats both H⁺ as fully released, as most exam questions do. In reality the second H⁺ is only partly released.</p></details>
+</article>
+<aside><div class="card">
+<h2>About this tool</h2>
+<p style="margin:0;font-size:15.5px">Free, no sign-up, and it works on phones. Your numbers stay in your browser. Every formula is written out so you can check the answer, and the working is laid out the way examiners and reviewers like to see it.</p>
+<div class="author"><span class="el">MA</span><div>Made and checked by <a href="about.html">Muhammad Amjad</a>, M.Phil. Physical Chemistry, chemistry teacher for 8 years.</div></div>
+<p style="font-size:14px;color:var(--muted);margin:12px 0 0">Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
+</div></aside>
+</div>
+<section class="wrap related" aria-label="Related calculators"><h2 style="font-size:24px;margin:10px 0 14px">More calculators</h2><div class="tiles"><a class="tile" href="molar-mass-calculator.html"><i>1</i><b>M</b><span>Molar mass</span><small>Any formula, with % composition</small></a><a class="tile" href="moles-calculator.html"><i>2</i><b>n</b><span>Moles</span><small>Mass, solution, gas or particles</small></a><a class="tile" href="molarity-calculator.html"><i>3</i><b>c</b><span>Molarity</span><small>Concentration and mass to weigh</small></a><a class="tile" href="dilution-calculator.html"><i>4</i><b>V₁</b><span>Dilution</span><small>C₁V₁ = C₂V₂ with a recipe</small></a><a class="tile" href="percent-yield-calculator.html"><i>5</i><b>%</b><span>Percentage yield</span><small>And theoretical yield from the equation</small></a><a class="tile r" href="scherrer-equation-calculator.html"><i>9</i><b>D</b><span>Scherrer XRD size</span><small>Crystallite size, strain, W–H plot</small></a></div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="color:#fff;font-size:17px">Calculium</b><br>Free chemistry calculators that show the working.<br>Everything runs in your browser. Nothing you type is sent anywhere.</div>
+<nav aria-label="School tools"><a href="molar-mass-calculator.html">Molar mass</a><a href="moles-calculator.html">Moles</a><a href="molarity-calculator.html">Molarity</a><a href="dilution-calculator.html">Dilution</a><a href="percent-yield-calculator.html">Percentage yield</a><a href="empirical-formula-calculator.html">Empirical formula</a><a href="ph-calculator.html">pH</a><a href="ideal-gas-law-calculator.html">Ideal gas law</a></nav>
+<nav aria-label="Research tools"><a href="scherrer-equation-calculator.html">Scherrer XRD size</a><a href="bragg-law-calculator.html">Bragg's law</a><a href="tauc-plot-band-gap-calculator.html">Tauc band gap</a><a href="specific-capacitance-calculator.html">Specific capacitance</a><a href="photocatalytic-degradation-calculator.html">Photocatalytic degradation</a></nav>
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<div style="flex-basis:100%">© 2026 Calculium · Made by Muhammad Amjad. Last updated 2026-12-10.</div>
+</div></footer>
+<script src="assets/core.js"></script>
+<script src="assets/tools/ph.js"></script>
+</body>
+</html>

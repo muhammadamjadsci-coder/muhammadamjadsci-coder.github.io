@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molarity Calculator: Concentration and Mass to Weigh Out</title>
+<meta name="claude:search" content="A free molarity calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. Dark blue title band with white panels and magenta results.">
+<meta name="description" content="Find the molarity of a solution in mol/dm³ from mass and volume, or the exact mass of solid to weigh out for a solution you need. With steps.">
+<link rel="canonical" href="https://muhammadamjadsci-coder.github.io/molarity-calculator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Muhammad Amjad">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calculium">
+<meta property="og:title" content="Molarity Calculator: Concentration and Mass to Weigh Out">
+<meta property="og:description" content="Find the molarity of a solution in mol/dm³ from mass and volume, or the exact mass of solid to weigh out for a solution you need. With steps.">
+<meta property="og:url" content="https://muhammadamjadsci-coder.github.io/molarity-calculator.html">
+<meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Molarity Calculator", "url": "https://muhammadamjadsci-coder.github.io/molarity-calculator.html", "description": "Find the molarity of a solution in mol/dm³ from mass and volume, or the exact mass of solid to weigh out for a solution you need. With steps.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-10"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "School, O Level and A Level", "item": "https://muhammadamjadsci-coder.github.io/#school"}, {"@type": "ListItem", "position": 3, "name": "Molarity", "item": "https://muhammadamjadsci-coder.github.io/molarity-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between molarity and molality?", "acceptedAnswer": {"@type": "Answer", "text": "Molarity is moles per litre of solution. Molality is moles per kilogram of solvent. In dilute water solutions they are almost the same number."}}, {"@type": "Question", "name": "Is mol/dm³ the same as M?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. 1 mol/dm³ = 1 mol/L = 1 M. Cambridge papers use mol/dm³."}}, {"@type": "Question", "name": "How do I change mol/dm³ to g/dm³?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by the molar mass. For example, 0.100 mol/dm³ NaCl is 0.100 × 58.44 = 5.84 g/dm³."}}, {"@type": "Question", "name": "Why use a volumetric flask?", "acceptedAnswer": {"@type": "Answer", "text": "Because molarity uses the final volume of the solution, not the volume of water you add. A volumetric flask measures that final volume accurately."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Calculium home"><span class="el">Cc</span>Calculium</a>
+<nav class="nav" aria-label="Main"><a href="index.html#school">School tools</a><a href="index.html#lab">Research tools</a><a href="about.html">About</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="crumbs"><a href="index.html">Calculium</a> › <a href="index.html#school">School, O Level and A Level</a> › Molarity</p>
+<h1>Molarity Calculator</h1>
+<p>Find the concentration of a solution in mol/dm³, or work out exactly how much solid to weigh out to make one.</p>
+</div></section>
+<div class="wrap"><section class="tool" aria-label="Calculator">
+<form class="inputs" id="f" autocomplete="off">
+  <div class="tabs" role="tablist" id="tb">
+    <button type="button" role="tab" aria-selected="true" aria-controls="p-find">Find concentration</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-make">Mass to weigh out</button>
+  </div>
+  <div class="pane" id="p-find">
+    <div class="row">
+      <div><label for="a-f">Solute formula</label><input id="a-f" value="NaCl" spellcheck="false" autocapitalize="off"></div>
+      <div><label for="a-M">or molar mass (g/mol)</label><input id="a-M" inputmode="decimal" placeholder="from formula"></div>
+    </div>
+    <div class="row">
+      <div><label for="a-m">Mass dissolved</label><div class="unit"><input id="a-m" value="5.85" inputmode="decimal"><select id="a-mu"><option>g</option><option>mg</option></select></div></div>
+      <div><label for="a-v">Final volume of solution</label><div class="unit"><input id="a-v" value="250" inputmode="decimal"><select id="a-vu"><option value="cm3">cm³ (mL)</option><option value="dm3">dm³ (L)</option></select></div></div>
+    </div>
+  </div>
+  <div class="pane" id="p-make" hidden>
+    <div class="row">
+      <div><label for="b-f">Solute formula</label><input id="b-f" value="CuSO4·5H2O" spellcheck="false" autocapitalize="off"></div>
+      <div><label for="b-M">or molar mass (g/mol)</label><input id="b-M" inputmode="decimal" placeholder="from formula"></div>
+    </div>
+    <div class="row">
+      <div><label for="b-c">Concentration wanted</label><div class="unit"><input id="b-c" value="0.100" inputmode="decimal"><select id="b-cu"><option value="M">mol/dm³</option><option value="mM">mmol/dm³</option></select></div></div>
+      <div><label for="b-v">Volume to make</label><div class="unit"><input id="b-v" value="250" inputmode="decimal"><select id="b-vu"><option value="cm3">cm³ (mL)</option><option value="dm3">dm³ (L)</option></select></div></div>
+    </div>
+    <p class="hint">Hydrates: type the hydrated formula (with ·5H2O) if that is the solid you weigh.</p>
+  </div>
+  <div class="btns"><button class="btn">Calculate</button></div>
+</form>
+<div class="out" aria-live="polite"><div id="out"></div></div>
+</section></div>
+<div class="wrap article">
+<article>
+<h2>How to use this calculator</h2>
+<ol><li><b>Find concentration:</b> enter the solute, the mass you dissolved and the final volume of solution.</li>
+<li><b>Mass to weigh out:</b> enter the solute, the concentration you want and the volume you will make.</li></ol>
+<h2>What is molarity?</h2>
+<p>Molarity tells you how crowded a solution is with solute particles: the number of moles of solute in each cubic decimetre (litre) of solution. A 1 mol/dm³ solution, also written 1 M, has one mole of solute in every litre.</p>
+<div class="formula">c = n ÷ V &nbsp;&nbsp; and &nbsp;&nbsp; m = c × V × M</div>
+<h2>Worked example: making copper(II) sulfate solution</h2>
+<div class="example"><p>You need 250 cm³ of 0.100 mol/dm³ copper(II) sulfate, and the solid in the bottle is CuSO₄·5H₂O.</p>
+<ul><li>Moles needed: n = 0.100 × 0.250 = 0.0250 mol</li><li>Molar mass of CuSO₄·5H₂O = 249.68 g/mol</li><li>Mass: m = 0.0250 × 249.68 = <b>6.24 g</b></li></ul>
+<p>Weigh 6.24 g, dissolve it in about 150 cm³ of distilled water, pour it into a 250 cm³ volumetric flask, rinse the beaker into the flask, and fill to the mark.</p></div>
+<h2>The hydrate trap</h2>
+<p>If you use the anhydrous formula (CuSO₄, 159.6 g/mol) but weigh the blue hydrated crystals, your solution will be about 36% too weak. Always use the formula of the solid you actually weigh.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the difference between molarity and molality?</summary><p>Molarity is moles per litre of solution. Molality is moles per kilogram of solvent. In dilute water solutions they are almost the same number.</p></details><details><summary>Is mol/dm³ the same as M?</summary><p>Yes. 1 mol/dm³ = 1 mol/L = 1 M. Cambridge papers use mol/dm³.</p></details><details><summary>How do I change mol/dm³ to g/dm³?</summary><p>Multiply by the molar mass. For example, 0.100 mol/dm³ NaCl is 0.100 × 58.44 = 5.84 g/dm³.</p></details><details><summary>Why use a volumetric flask?</summary><p>Because molarity uses the final volume of the solution, not the volume of water you add. A volumetric flask measures that final volume accurately.</p></details>
+</article>
+<aside><div class="card">
+<h2>About this tool</h2>
+<p style="margin:0;font-size:15.5px">Free, no sign-up, and it works on phones. Your numbers stay in your browser. Every formula is written out so you can check the answer, and the working is laid out the way examiners and reviewers like to see it.</p>
+<div class="author"><span class="el">MA</span><div>Made and checked by <a href="about.html">Muhammad Amjad</a>, M.Phil. Physical Chemistry, chemistry teacher for 8 years.</div></div>
+<p style="font-size:14px;color:var(--muted);margin:12px 0 0">Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
+</div></aside>
+</div>
+<section class="wrap related" aria-label="Related calculators"><h2 style="font-size:24px;margin:10px 0 14px">More calculators</h2><div class="tiles"><a class="tile" href="molar-mass-calculator.html"><i>1</i><b>M</b><span>Molar mass</span><small>Any formula, with % composition</small></a><a class="tile" href="moles-calculator.html"><i>2</i><b>n</b><span>Moles</span><small>Mass, solution, gas or particles</small></a><a class="tile" href="dilution-calculator.html"><i>4</i><b>V₁</b><span>Dilution</span><small>C₁V₁ = C₂V₂ with a recipe</small></a><a class="tile" href="percent-yield-calculator.html"><i>5</i><b>%</b><span>Percentage yield</span><small>And theoretical yield from the equation</small></a><a class="tile" href="empirical-formula-calculator.html"><i>6</i><b>EF</b><span>Empirical formula</span><small>From % or masses, plus molecular formula</small></a><a class="tile r" href="scherrer-equation-calculator.html"><i>9</i><b>D</b><span>Scherrer XRD size</span><small>Crystallite size, strain, W–H plot</small></a></div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="color:#fff;font-size:17px">Calculium</b><br>Free chemistry calculators that show the working.<br>Everything runs in your browser. Nothing you type is sent anywhere.</div>
+<nav aria-label="School tools"><a href="molar-mass-calculator.html">Molar mass</a><a href="moles-calculator.html">Moles</a><a href="molarity-calculator.html">Molarity</a><a href="dilution-calculator.html">Dilution</a><a href="percent-yield-calculator.html">Percentage yield</a><a href="empirical-formula-calculator.html">Empirical formula</a><a href="ph-calculator.html">pH</a><a href="ideal-gas-law-calculator.html">Ideal gas law</a></nav>
+<nav aria-label="Research tools"><a href="scherrer-equation-calculator.html">Scherrer XRD size</a><a href="bragg-law-calculator.html">Bragg's law</a><a href="tauc-plot-band-gap-calculator.html">Tauc band gap</a><a href="specific-capacitance-calculator.html">Specific capacitance</a><a href="photocatalytic-degradation-calculator.html">Photocatalytic degradation</a></nav>
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<div style="flex-basis:100%">© 2026 Calculium · Made by Muhammad Amjad. Last updated 2026-12-10.</div>
+</div></footer>
+<script src="assets/core.js"></script>
+<script src="assets/tools/molarity.js"></script>
+</body>
+</html>

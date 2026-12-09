@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muhammadamjadsci-coder.github.io/sitemap.xml

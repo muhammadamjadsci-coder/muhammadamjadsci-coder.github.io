@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scherrer Equation Calculator: XRD Crystallite Size</title>
+<meta name="claude:search" content="A free scherrer xrd size calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. Dark blue title band with white panels and magenta results.">
+<meta name="description" content="Paste XRD peak positions and FWHM to get crystallite size per peak and on average, plus d-spacing, dislocation density, microstrain and a Williamson–Hall plot.">
+<link rel="canonical" href="https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Muhammad Amjad">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calculium">
+<meta property="og:title" content="Scherrer Equation Calculator: XRD Crystallite Size">
+<meta property="og:description" content="Paste XRD peak positions and FWHM to get crystallite size per peak and on average, plus d-spacing, dislocation density, microstrain and a Williamson–Hall plot.">
+<meta property="og:url" content="https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html">
+<meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Scherrer Equation Calculator for XRD Crystallite Size", "url": "https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html", "description": "Paste XRD peak positions and FWHM to get crystallite size per peak and on average, plus d-spacing, dislocation density, microstrain and a Williamson–Hall plot.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-10"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/#lab"}, {"@type": "ListItem", "position": 3, "name": "Scherrer XRD size", "item": "https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which value of K should I use?", "acceptedAnswer": {"@type": "Answer", "text": "0.9 is the usual choice and is fine for most reports. 0.89 is often used for spherical crystals and 0.94 for cubic ones. Whatever you choose, state it in your methods."}}, {"@type": "Question", "name": "Why is the size different for each peak?", "acceptedAnswer": {"@type": "Answer", "text": "Crystals are not always the same size in every direction, and strain broadens some peaks more than others. Report the average of several strong peaks, or use the Williamson–Hall plot to separate size from strain."}}, {"@type": "Question", "name": "Is crystallite size the same as particle size?", "acceptedAnswer": {"@type": "Answer", "text": "No. A particle seen in SEM or TEM may contain several crystallites, so particle sizes are usually larger than Scherrer sizes."}}, {"@type": "Question", "name": "What is the Williamson–Hall method?", "acceptedAnswer": {"@type": "Answer", "text": "It plots β cos θ against 4 sin θ for several peaks. The slope gives the strain and the intercept gives Kλ ÷ D. The calculator draws it when you enter three or more peaks."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Calculium home"><span class="el">Cc</span>Calculium</a>
+<nav class="nav" aria-label="Main"><a href="index.html#school">School tools</a><a href="index.html#lab">Research tools</a><a href="about.html">About</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="crumbs"><a href="index.html">Calculium</a> › <a href="index.html#lab">Materials research lab</a> › Scherrer XRD size</p>
+<h1>Scherrer Equation Calculator for XRD Crystallite Size</h1>
+<p>Paste your XRD peak positions and widths. Get the crystallite size for each peak and the average, with dislocation density, microstrain and a Williamson–Hall check.</p>
+</div></section>
+<div class="wrap"><section class="tool" aria-label="Calculator">
+<form class="inputs" id="f" autocomplete="off">
+  <div class="row">
+    <div><label for="lam">X-ray source (wavelength λ)</label><select id="lam"><option value="0.15406">Cu Kα1, 0.15406 nm</option><option value="0.15418">Cu Kα (average), 0.15418 nm</option><option value="0.17890">Co Kα1, 0.17890 nm</option><option value="0.07093">Mo Kα1, 0.07093 nm</option><option value="0.19360">Fe Kα1, 0.19360 nm</option><option value="0.22897">Cr Kα1, 0.22897 nm</option><option value="x">Other…</option></select></div>
+    <div id="lamx-w" hidden><label for="lamx">λ (nm)</label><input id="lamx" inputmode="decimal" value="0.15406"></div>
+    <div><label for="K">Shape factor K</label><select id="K"><option value="0.9">0.9 (common default)</option><option value="0.89">0.89 (spherical, FWHM)</option><option value="0.94">0.94 (cubic, FWHM)</option></select></div>
+  </div>
+  <label for="peaks">Peaks: 2θ (degrees) and FWHM (degrees), one peak per line</label>
+  <textarea id="peaks" spellcheck="false">30.1  0.42
+35.5  0.45
+43.1  0.48
+57.0  0.52
+62.6  0.55</textarea>
+  <p class="hint">Paste two columns from Origin or Excel. Sample peaks above are made up. Use FWHM in degrees 2θ, not radians.</p>
+  <div class="row" style="margin-top:12px">
+    <div><label for="bi">Instrument broadening (°), optional</label><input id="bi" inputmode="decimal" placeholder="e.g. 0.08 from a Si or LaB6 standard"></div>
+    <div><label for="corr">Correction</label><select id="corr"><option value="g">Gaussian: β = √(β²obs − β²inst)</option><option value="l">Lorentzian: β = βobs − βinst</option></select></div>
+  </div>
+  <div class="btns"><button class="btn">Calculate</button></div>
+</form>
+<div class="out" aria-live="polite"><div id="out"></div></div>
+</section></div>
+<div class="wrap article">
+<article>
+<h2>How to use this calculator</h2>
+<ol><li>Choose your X-ray source. Most lab diffractometers use Cu Kα (0.15406 nm).</li>
+<li>Paste one peak per line: 2θ in degrees, then FWHM in degrees.</li>
+<li>If you measured a standard such as Si or LaB₆, enter its peak width to correct for the instrument.</li></ol>
+<h2>What the Scherrer equation tells you</h2>
+<p>Small crystals give broad XRD peaks, and large crystals give sharp ones. The Scherrer equation turns the peak width into the size of the crystallites, the small regions where the atoms are in perfect order. It does not measure the particle size you see in SEM or TEM, because one particle can contain many crystallites.</p>
+<div class="formula">D = Kλ ÷ (β cos θ)</div>
+<ul><li><b>D</b>: crystallite size (same unit as λ, so nm if λ is in nm)</li><li><b>K</b>: shape factor, usually 0.9</li><li><b>λ</b>: X-ray wavelength</li><li><b>β</b>: peak width at half maximum (FWHM), in <b>radians</b></li><li><b>θ</b>: half of the 2θ peak position</li></ul>
+<h2>Worked example</h2>
+<div class="example"><p>A peak at 2θ = 35.5° has FWHM = 0.45°, measured with Cu Kα.</p>
+<ul><li>θ = 17.75°, cos θ = 0.9524</li><li>β = 0.45 × π ÷ 180 = 7.854 × 10⁻³ rad</li><li>D = 0.9 × 0.15406 ÷ (7.854 × 10⁻³ × 0.9524) = <b>18.5 nm</b></li></ul></div>
+<h2>How to get FWHM from Origin</h2>
+<p>Use Analysis → Peaks and Baseline → Peak Analyzer (or Quick Fit). Fit each peak with a Gaussian, Lorentzian or pseudo-Voigt shape, then read the FWHM column. Use the same peak shape for every sample you compare.</p>
+<h2>Mistakes reviewers spot</h2>
+<ul><li>Using 2θ instead of θ in cos θ.</li><li>Leaving β in degrees instead of radians.</li><li>Ignoring instrument broadening for crystallites larger than about 50 nm.</li><li>Reporting sizes above about 100 nm, where the method is no longer reliable.</li></ul>
+<h2>Frequently asked questions</h2>
+<details><summary>Which value of K should I use?</summary><p>0.9 is the usual choice and is fine for most reports. 0.89 is often used for spherical crystals and 0.94 for cubic ones. Whatever you choose, state it in your methods.</p></details><details><summary>Why is the size different for each peak?</summary><p>Crystals are not always the same size in every direction, and strain broadens some peaks more than others. Report the average of several strong peaks, or use the Williamson–Hall plot to separate size from strain.</p></details><details><summary>Is crystallite size the same as particle size?</summary><p>No. A particle seen in SEM or TEM may contain several crystallites, so particle sizes are usually larger than Scherrer sizes.</p></details><details><summary>What is the Williamson–Hall method?</summary><p>It plots β cos θ against 4 sin θ for several peaks. The slope gives the strain and the intercept gives Kλ ÷ D. The calculator draws it when you enter three or more peaks.</p></details>
+</article>
+<aside><div class="card">
+<h2>About this tool</h2>
+<p style="margin:0;font-size:15.5px">Free, no sign-up, and it works on phones. Your numbers stay in your browser. Every formula is written out so you can check the answer, and the working is laid out the way examiners and reviewers like to see it.</p>
+<div class="author"><span class="el">MA</span><div>Made and checked by <a href="about.html">Muhammad Amjad</a>, M.Phil. Physical Chemistry, chemistry teacher for 8 years.</div></div>
+<p style="font-size:14px;color:var(--muted);margin:12px 0 0">Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
+</div></aside>
+</div>
+<section class="wrap related" aria-label="Related calculators"><h2 style="font-size:24px;margin:10px 0 14px">More calculators</h2><div class="tiles"><a class="tile r" href="bragg-law-calculator.html"><i>10</i><b>d</b><span>Bragg's law</span><small>d-spacing and lattice constant</small></a><a class="tile r" href="tauc-plot-band-gap-calculator.html"><i>11</i><b>E<sub>g</sub></b><span>Tauc band gap</span><small>Band gap from UV-Vis or DRS data</small></a><a class="tile r" href="specific-capacitance-calculator.html"><i>12</i><b>C<sub>s</sub></b><span>Specific capacitance</span><small>From GCD or CV, with Ragone values</small></a><a class="tile r" href="photocatalytic-degradation-calculator.html"><i>13</i><b>k</b><span>Photocatalytic degradation</span><small>% removal, rate constant, half-life</small></a><a class="tile" href="molar-mass-calculator.html"><i>1</i><b>M</b><span>Molar mass</span><small>Any formula, with % composition</small></a></div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="color:#fff;font-size:17px">Calculium</b><br>Free chemistry calculators that show the working.<br>Everything runs in your browser. Nothing you type is sent anywhere.</div>
+<nav aria-label="School tools"><a href="molar-mass-calculator.html">Molar mass</a><a href="moles-calculator.html">Moles</a><a href="molarity-calculator.html">Molarity</a><a href="dilution-calculator.html">Dilution</a><a href="percent-yield-calculator.html">Percentage yield</a><a href="empirical-formula-calculator.html">Empirical formula</a><a href="ph-calculator.html">pH</a><a href="ideal-gas-law-calculator.html">Ideal gas law</a></nav>
+<nav aria-label="Research tools"><a href="scherrer-equation-calculator.html">Scherrer XRD size</a><a href="bragg-law-calculator.html">Bragg's law</a><a href="tauc-plot-band-gap-calculator.html">Tauc band gap</a><a href="specific-capacitance-calculator.html">Specific capacitance</a><a href="photocatalytic-degradation-calculator.html">Photocatalytic degradation</a></nav>
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<div style="flex-basis:100%">© 2026 Calculium · Made by Muhammad Amjad. Last updated 2026-12-10.</div>
+</div></footer>
+<script src="assets/core.js"></script>
+<script src="assets/tools/scherrer.js"></script>
+</body>
+</html>
