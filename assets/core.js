@@ -137,10 +137,12 @@ function nice(lo, hi, n){
   for(; v<=hi+step*1e-9; v+=step) t.push(Math.abs(v)<step*1e-9?0:v);
   return t;
 }
-function plot(svg, o){
-  function draw(){
-    var W = svg.clientWidth, H = svg.clientHeight; if(!W||!H) return;
-    var small = W<520, L = small?48:62, R = 16, T = 14, B = small?44:52;
+// Build the plot markup. exp=true gives a journal-style figure for download:
+// black text, bold Times New Roman numbers and titles, black frame with outward ticks, no grid.
+function plotMarkup(W, H, o, cid, exp){
+    var small = !exp && W<520, L = exp?134:(small?48:62), R = exp?34:16, T = exp?30:14, B = exp?96:52;
+    if(small) B = 44;
+    var ink = exp?'#000':'currentColor', fs = exp?24:12, ft = exp?28:13, fw = exp?'700':'600';
     var xs=[], ys=[];
     o.series.forEach(function(s){ xs=xs.concat(s.x); ys=ys.concat(s.y); });
     var x0 = o.xmin!==undefined?o.xmin:Math.min.apply(null,xs), x1 = o.xmax!==undefined?o.xmax:Math.max.apply(null,xs);
@@ -148,26 +150,95 @@ function plot(svg, o){
     if(x1===x0){x1+=1;} if(y1===y0){y1+=1;}
     var px=(x1-x0)*0.03, py=(y1-y0)*0.06; x0-=px; x1+=px; if(o.ymin===undefined) y0-=py; y1+=py;
     var sx=function(v){return L+(v-x0)/(x1-x0)*(W-L-R);}, sy=function(v){return H-B-(v-y0)/(y1-y0)*(H-T-B);};
-    var h = '<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="none" stroke="currentColor" stroke-opacity=".25"/>';
-    nice(x0,x1,small?4:7).forEach(function(t){ var X=sx(t); h+='<line x1="'+X+'" x2="'+X+'" y1="'+T+'" y2="'+(H-B)+'" stroke="currentColor" stroke-opacity=".08"/><text x="'+X+'" y="'+(H-B+18)+'" font-size="12" text-anchor="middle" fill="currentColor" opacity=".75">'+trim(t)+'</text>'; });
-    nice(y0,y1,small?4:6).forEach(function(t){ var Y=sy(t); h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y+'" y2="'+Y+'" stroke="currentColor" stroke-opacity=".08"/><text x="'+(L-6)+'" y="'+(Y+4)+'" font-size="12" text-anchor="end" fill="currentColor" opacity=".75">'+trim(t)+'</text>'; });
-    if(y0<0 && y1>0) h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+sy(0)+'" y2="'+sy(0)+'" stroke="currentColor" stroke-opacity=".45"/>';
-    h+='<text x="'+((L+W-R)/2)+'" y="'+(H-8)+'" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">'+esc(o.xlabel||'')+'</text>';
-    h+='<text transform="translate(14 '+((T+H-B)/2)+') rotate(-90)" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">'+esc(o.ylabel||'')+'</text>';
-    h+='<clipPath id="'+svg.id+'c"><rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'"/></clipPath><g clip-path="url(#'+svg.id+'c)">';
+    var h = '<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="none" stroke="'+ink+'" '+(exp?'stroke-width="2"':'stroke-opacity=".25"')+'/>';
+    nice(x0,x1,small?4:7).forEach(function(t){ var X=sx(t);
+      h+= exp ? '<line x1="'+X+'" x2="'+X+'" y1="'+(H-B)+'" y2="'+(H-B+10)+'" stroke="#000" stroke-width="2"/>'
+              : '<line x1="'+X+'" x2="'+X+'" y1="'+T+'" y2="'+(H-B)+'" stroke="currentColor" stroke-opacity=".08"/>';
+      h+='<text x="'+X+'" y="'+(H-B+(exp?38:18))+'" font-size="'+fs+'"'+(exp?' font-weight="700"':' opacity=".75"')+' text-anchor="middle" fill="'+ink+'">'+trim(t)+'</text>'; });
+    nice(y0,y1,small?4:6).forEach(function(t){ var Y=sy(t);
+      h+= exp ? '<line x1="'+(L-10)+'" x2="'+L+'" y1="'+Y+'" y2="'+Y+'" stroke="#000" stroke-width="2"/>'
+              : '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y+'" y2="'+Y+'" stroke="currentColor" stroke-opacity=".08"/>';
+      h+='<text x="'+(L-(exp?16:6))+'" y="'+(Y+(exp?8:4))+'" font-size="'+fs+'"'+(exp?' font-weight="700"':' opacity=".75"')+' text-anchor="end" fill="'+ink+'">'+trim(t)+'</text>'; });
+    if(y0<0 && y1>0) h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+sy(0)+'" y2="'+sy(0)+'" stroke="'+ink+'" stroke-opacity=".45"/>';
+    h+='<text x="'+((L+W-R)/2)+'" y="'+(H-(exp?16:8))+'" font-size="'+ft+'" font-weight="'+fw+'" text-anchor="middle" fill="'+ink+'">'+esc(o.xlabel||'')+'</text>';
+    h+='<text transform="translate('+(exp?30:14)+' '+((T+H-B)/2)+') rotate(-90)" font-size="'+ft+'" font-weight="'+fw+'" text-anchor="middle" fill="'+ink+'">'+esc(o.ylabel||'')+'</text>';
+    h+='<clipPath id="'+cid+'"><rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'"/></clipPath><g clip-path="url(#'+cid+')">';
+    var k = exp?1.7:1;
     o.series.forEach(function(s){
       if(s.type==='line'){
-        h+='<polyline fill="none" stroke="'+s.color+'" stroke-width="'+(s.w||2.5)+'" '+(s.dash?'stroke-dasharray="6 5"':'')+' points="'+s.x.map(function(v,i){return sx(v).toFixed(1)+','+sy(s.y[i]).toFixed(1);}).join(' ')+'"/>';
+        h+='<polyline fill="none" stroke="'+s.color+'" stroke-width="'+((s.w||2.5)*k)+'" '+(s.dash?'stroke-dasharray="'+(6*k)+' '+(5*k)+'"':'')+' points="'+s.x.map(function(v,i){return sx(v).toFixed(1)+','+sy(s.y[i]).toFixed(1);}).join(' ')+'"/>';
       } else {
-        s.x.forEach(function(v,i){ h+='<circle cx="'+sx(v).toFixed(1)+'" cy="'+sy(s.y[i]).toFixed(1)+'" r="'+(s.r||3.5)+'" fill="'+s.color+'" fill-opacity="'+(s.op||.9)+'"/>'; });
+        s.x.forEach(function(v,i){ h+='<circle cx="'+sx(v).toFixed(1)+'" cy="'+sy(s.y[i]).toFixed(1)+'" r="'+((s.r||3.5)*k)+'" fill="'+s.color+'" fill-opacity="'+(s.op||.9)+'"/>'; });
       }
     });
     h+='</g>';
-    if(o.legend){ var lx=L+10, ly=T+16; o.series.forEach(function(s){ if(!s.name) return; h+='<rect x="'+lx+'" y="'+(ly-9)+'" width="14" height="4" y2="0" fill="'+s.color+'"/><text x="'+(lx+20)+'" y="'+(ly-3)+'" font-size="12" fill="currentColor">'+esc(s.name)+'</text>'; ly+=18; }); }
-    svg.innerHTML = h;
+    if(o.legend){ var lx=L+(exp?20:10), ly=T+(exp?34:16), lh=exp?32:18; o.series.forEach(function(s){ if(!s.name) return;
+      h+='<rect x="'+lx+'" y="'+(ly-(exp?15:9))+'" width="'+(exp?30:14)+'" height="'+(exp?7:4)+'" fill="'+s.color+'"/><text x="'+(lx+(exp?40:20))+'" y="'+(ly-(exp?4:3))+'" font-size="'+(exp?22:12)+'"'+(exp?' font-weight="700"':'')+' fill="'+ink+'">'+esc(subs(s.name))+'</text>'; ly+=lh; }); }
+    return h;
+}
+function plot(svg, o){
+  function draw(){
+    var W = svg.clientWidth, H = svg.clientHeight; if(!W||!H) return;
+    svg.innerHTML = plotMarkup(W, H, o, svg.id+'c', false);
   }
   if(svg._ro) svg._ro.disconnect();
   var ro = new ResizeObserver(draw); ro.observe(svg); svg._ro = ro; draw();
+  downloadBar(svg, function(){ return wrapSvg(plotMarkup(1200, 820, o, svg.id+'x', true), 1200, 820); }, function(){ return plotCsv(o); });
+}
+
+// ---------- figure downloads ----------
+// MnFe2O4 -> MnFe₂O₄ (digits straight after a letter or bracket become subscripts)
+function subs(t){ return String(t).replace(/([A-Za-z)\]])(\d+(?:\.\d+)?)/g, function(m,a,d){ return a+d.replace(/[0-9.]/g,function(c){return c==='.'?'.':'₀₁₂₃₄₅₆₇₈₉'[c];}); }); }
+function wrapSvg(inner, W, H){
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="\'Times New Roman\', Times, serif">'+
+    '<rect width="100%" height="100%" fill="#fff"/>'+inner.replace(/currentColor/g,'#000')+'</svg>';
+}
+function plotCsv(o){
+  var cols=[], n=0;
+  o.series.forEach(function(s,i){
+    var prev = i>0 ? o.series[i-1] : null, nm = s.name || (s.type==='line' ? ((prev&&prev.name&&prev.type!=='line') ? prev.name+' fit' : 'fit line') : 'data');
+    if(!s.name && !(prev&&prev.name)){ var dup = o.series.filter(function(t,j){ return j<i && !t.name && (t.type==='line')===(s.type==='line'); }).length; if(dup) nm += ' '+(dup+1); }
+    cols.push({h:(o.xlabel||'x')+' ['+nm+']', v:s.x}); cols.push({h:(o.ylabel||'y')+' ['+nm+']', v:s.y}); n=Math.max(n,s.x.length);
+  });
+  var q=function(t){ t=String(t); return /[",\n]/.test(t) ? '"'+t.replace(/"/g,'""')+'"' : t; };
+  var lines=[cols.map(function(c){return q(c.h);}).join(',')];
+  for(var r=0;r<n;r++) lines.push(cols.map(function(c){ var v=c.v[r]; return v===undefined||v===null||!isFinite(v) ? '' : +Number(v).toPrecision(8); }).join(','));
+  return lines.join('\r\n');
+}
+function saveBlob(blob, name){
+  var a=document.createElement('a'), u=URL.createObjectURL(blob); a.href=u; a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); }, 1500);
+}
+function figName(svg){
+  var page=(location.pathname.split('/').pop()||'calculium').replace(/\.html$/,'').replace(/-calculator$/,'') || 'calculium';
+  var all=[].slice.call(document.querySelectorAll('.fig > svg')), i=all.indexOf(svg);
+  return 'calculium-'+page+(all.length>1?'-figure-'+(i+1):'-figure');
+}
+// Adds "PNG", "SVG" and (if getCsv) "Data CSV" buttons under a figure. Safe to call again on redraw.
+function downloadBar(svg, getSvg, getCsv){
+  svg._getSvg=getSvg; svg._getCsv=getCsv;
+  if(svg._dl) return;
+  var fig = svg.parentNode, bar=document.createElement('div'); bar.className='dl';
+  bar.innerHTML='<span class="dl-l">Download:</span>'+
+    '<button type="button" class="btn ghost sm" data-k="png" title="High-resolution picture for Word, PowerPoint or a paper">PNG</button>'+
+    '<button type="button" class="btn ghost sm" data-k="svg" title="Vector file you can edit in Inkscape, Illustrator or PowerPoint">SVG</button>'+
+    (getCsv?'<button type="button" class="btn ghost sm" data-k="csv" title="The plotted numbers, to open in Excel or Origin">Data (CSV)</button>':'');
+  bar.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return; var k=b.getAttribute('data-k'), name=figName(svg), s=svg._getSvg();
+    if(k==='svg') return saveBlob(new Blob([s],{type:'image/svg+xml;charset=utf-8'}), name+'.svg');
+    if(k==='csv') return saveBlob(new Blob(['﻿'+svg._getCsv()],{type:'text/csv;charset=utf-8'}), name+'-data.csv');
+    var m=s.match(/width="(\d+)" height="(\d+)"/), W=+m[1], H=+m[2], sc=2.5, img=new Image(), u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml;charset=utf-8'}));
+    var old=b.textContent; b.textContent='Preparing…';
+    img.onload=function(){
+      var c=document.createElement('canvas'); c.width=W*sc; c.height=H*sc; var x=c.getContext('2d');
+      x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);
+      try{ c.toBlob(function(bl){ b.textContent=old; if(bl) saveBlob(bl, name+'.png'); else b.textContent='Try SVG instead'; }, 'image/png'); }
+      catch(err){ b.textContent='Try SVG instead'; }
+    };
+    img.onerror=function(){ b.textContent='Try SVG instead'; URL.revokeObjectURL(u); };
+    img.src=u;
+  });
+  fig.parentNode.insertBefore(bar, fig.nextSibling); svg._dl=bar;
 }
 
 // ---------- UI helpers ----------
@@ -184,7 +255,8 @@ function error(id, msg){ $(id).innerHTML = '<p class="err">'+esc(msg)+'</p>'; }
 function copyBtn(outId){
   var b = document.createElement('button'); b.className='btn ghost copy'; b.type='button'; b.textContent='Copy result';
   b.addEventListener('click', function(){
-    var t = $(outId).innerText;
+    var hid=[].slice.call($(outId).querySelectorAll('.dl,.copy')); hid.forEach(function(e){e.style.display='none';});
+    var t = $(outId).innerText; hid.forEach(function(e){e.style.display='';});
     try{ navigator.clipboard.writeText(t).then(function(){ b.textContent='Copied'; setTimeout(function(){b.textContent='Copy result';},1500); }, function(){ b.textContent='Select and copy the text above'; }); }
     catch(e){ b.textContent='Select and copy the text above'; }
   });
@@ -199,6 +271,6 @@ var CONC = {M:1, mM:0.001, uM:1e-6};                                  // to mol/
 var NA = 6.02214076e23;
 
 return {AR:AR, ar:ar, parseFormula:parseFormula, molarMass:molarMass, pretty:pretty, fmt:fmt, trim:trim, fixed:fixed, num:num, blank:blank, val:val,
-  esc:esc, $:$, linreg:linreg, columns:columns, plot:plot, tabs:tabs, steps:steps, show:show, error:error, copyBtn:copyBtn,
+  esc:esc, $:$, linreg:linreg, columns:columns, plot:plot, tabs:tabs, steps:steps, show:show, error:error, copyBtn:copyBtn, downloadBar:downloadBar, subs:subs, wrapSvg:wrapSvg,
   onEnter:onEnter, on:on, VOL:VOL, MASS:MASS, CONC:CONC, NA:NA};
 })();
