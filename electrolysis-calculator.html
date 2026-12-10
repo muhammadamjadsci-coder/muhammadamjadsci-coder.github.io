@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrolysis Calculator: Mass, Gas Volume and Time (Faraday)</title>
+<meta name="claude:search" content="A free electrolysis calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. Dark blue title band with white panels and magenta results.">
+<meta name="description" content="Find the mass of metal deposited, the volume of gas at r.t.p., or the time needed in electrolysis, using Q = It and the Faraday constant. Step-by-step working.">
+<link rel="canonical" href="https://muhammadamjadsci-coder.github.io/electrolysis-calculator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Muhammad Amjad">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calculium">
+<meta property="og:title" content="Electrolysis Calculator: Mass, Gas Volume and Time (Faraday)">
+<meta property="og:description" content="Find the mass of metal deposited, the volume of gas at r.t.p., or the time needed in electrolysis, using Q = It and the Faraday constant. Step-by-step working.">
+<meta property="og:url" content="https://muhammadamjadsci-coder.github.io/electrolysis-calculator.html">
+<meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Electrolysis Calculator", "url": "https://muhammadamjadsci-coder.github.io/electrolysis-calculator.html", "description": "Find the mass of metal deposited, the volume of gas at r.t.p., or the time needed in electrolysis, using Q = It and the Faraday constant. Step-by-step working.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-11"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "School, O Level and A Level", "item": "https://muhammadamjadsci-coder.github.io/school-chemistry-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Electrolysis", "item": "https://muhammadamjadsci-coder.github.io/electrolysis-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which value of the Faraday constant should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Cambridge papers give F = 9.65 × 10⁴ C mol⁻¹ in the data booklet, so the calculator uses 96 500 by default. The precise value is 96 485 C mol⁻¹."}}, {"@type": "Question", "name": "How do I find the electrons per particle?", "acceptedAnswer": {"@type": "Answer", "text": "From the half-equation: Cu²⁺ + 2e⁻ → Cu needs 2, Ag⁺ + e⁻ → Ag needs 1, Al³⁺ + 3e⁻ → Al needs 3, and 4OH⁻ → O₂ + 2H₂O + 4e⁻ gives 4 per O₂."}}, {"@type": "Question", "name": "Why do I need time in seconds?", "acceptedAnswer": {"@type": "Answer", "text": "Because 1 ampere is 1 coulomb per second. Minutes or hours must be changed to seconds before Q = It."}}, {"@type": "Question", "name": "Can I find the Avogadro constant from electrolysis?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. L = F ÷ e, where e = 1.60 × 10⁻¹⁹ C is the charge on one electron. Experiments use this to estimate the Avogadro constant."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Calculium home"><span class="el">Cc</span>Calculium</a>
+<nav class="nav" aria-label="Main"><a href="school-chemistry-calculators.html">School tools</a><a href="materials-research-calculators.html">Research tools</a><a href="about.html">About</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="crumbs"><a href="index.html">Calculium</a> › <a href="school-chemistry-calculators.html">School, O Level and A Level</a> › Electrolysis</p>
+<h1>Electrolysis Calculator</h1>
+<p>Work out the mass of metal deposited, the volume of gas given off, or the time needed, from the current, using Q = It and the Faraday constant.</p>
+</div></section>
+<div class="wrap"><section class="tool" aria-label="Calculator">
+<form class="inputs" id="f" autocomplete="off">
+  <div class="tabs" role="tablist" id="tb">
+    <button type="button" role="tab" aria-selected="true" aria-controls="p-m">Mass or gas volume made</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-t">Time needed</button>
+  </div>
+  <div class="row">
+    <div><label for="pr">Product</label><select id="pr">
+      <option value="Cu|2|s">Copper, Cu²⁺ + 2e⁻ → Cu</option><option value="Ag|1|s">Silver, Ag⁺ + e⁻ → Ag</option><option value="Zn|2|s">Zinc, Zn²⁺ + 2e⁻ → Zn</option><option value="Ni|2|s">Nickel, Ni²⁺ + 2e⁻ → Ni</option><option value="Al|3|s">Aluminium, Al³⁺ + 3e⁻ → Al</option><option value="Na|1|s">Sodium, Na⁺ + e⁻ → Na</option>
+      <option value="H2|2|g">Hydrogen gas, 2H⁺ + 2e⁻ → H₂</option><option value="O2|4|g">Oxygen gas, 4OH⁻ → O₂ + 2H₂O + 4e⁻</option><option value="Cl2|2|g">Chlorine gas, 2Cl⁻ → Cl₂ + 2e⁻</option><option value="x|0|s">Other: type below</option></select></div>
+    <div id="ox" hidden><label for="of">Formula and electrons per particle</label><div class="unit" style="grid-template-columns:minmax(0,1fr) 80px"><input id="of" value="Pb" spellcheck="false" autocapitalize="off"><input id="oz" value="2" inputmode="numeric" aria-label="electrons per particle"></div></div>
+  </div>
+  <div class="row">
+    <div><label for="I">Current (A)</label><input id="I" value="0.500" inputmode="decimal"></div>
+    <div class="pane" id="p-m"><label for="t">Time</label><div class="unit"><input id="t" value="30" inputmode="decimal"><select id="tu"><option value="60">min</option><option value="1">s</option><option value="3600">h</option></select></div></div>
+    <div class="pane" id="p-t" hidden><label for="mt">Mass wanted (g)</label><input id="mt" value="1.00" inputmode="decimal"></div>
+  </div>
+  <div class="row">
+    <div><label for="F">Faraday constant</label><select id="F"><option value="96500">9.65 × 10⁴ C/mol (Cambridge data booklet)</option><option value="96485.33">96 485 C/mol (precise)</option></select></div>
+    <div><label for="vm">Gas molar volume</label><select id="vm"><option value="24.0">24.0 dm³/mol at r.t.p.</option><option value="22.4">22.4 dm³/mol at s.t.p.</option></select></div>
+  </div>
+  <div class="btns"><button class="btn">Calculate</button></div>
+</form>
+<div class="out" aria-live="polite"><div id="out"></div></div>
+</section></div>
+<div class="wrap article">
+<article>
+<h2>How to use this calculator</h2>
+<ol><li>Choose the product, or pick "Other" and type its formula and the electrons each particle needs.</li>
+<li>Enter the current in amperes and the time.</li>
+<li>Or switch to "Time needed" and enter the mass you want.</li></ol>
+<h2>The idea</h2>
+<p>Electrolysis is counting electrons. The current tells you how many electrons flow each second. The half-equation tells you how many electrons each atom or molecule needs. The Faraday constant connects the two: one mole of electrons carries 96 500 coulombs.</p>
+<div class="formula">Q = I × t &nbsp;&nbsp; moles of electrons = Q ÷ F</div>
+<div class="formula">moles of product = moles of electrons ÷ electrons per particle</div>
+<h2>Worked example: copper plating</h2>
+<div class="example"><p>A current of 0.500 A flows through copper(II) sulfate solution for 30 minutes.</p>
+<ul><li>t = 30 × 60 = 1800 s; Q = 0.500 × 1800 = 900 C</li><li>Moles of electrons = 900 ÷ 96 500 = 9.33 × 10⁻³ mol</li><li>Cu²⁺ + 2e⁻ → Cu, so moles of Cu = 4.66 × 10⁻³ mol</li><li>Mass = 4.66 × 10⁻³ × 63.55 = <b>0.296 g</b></li></ul></div>
+<h2>Gases</h2>
+<p>For a gas, find its moles in the same way, then multiply by the molar volume: 24.0 dm³/mol at room temperature and pressure. Oxygen needs 4 electrons per molecule, while hydrogen and chlorine need 2, so the same charge gives twice as much hydrogen as oxygen.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Which value of the Faraday constant should I use?</summary><p>Cambridge papers give F = 9.65 × 10⁴ C mol⁻¹ in the data booklet, so the calculator uses 96 500 by default. The precise value is 96 485 C mol⁻¹.</p></details><details><summary>How do I find the electrons per particle?</summary><p>From the half-equation: Cu²⁺ + 2e⁻ → Cu needs 2, Ag⁺ + e⁻ → Ag needs 1, Al³⁺ + 3e⁻ → Al needs 3, and 4OH⁻ → O₂ + 2H₂O + 4e⁻ gives 4 per O₂.</p></details><details><summary>Why do I need time in seconds?</summary><p>Because 1 ampere is 1 coulomb per second. Minutes or hours must be changed to seconds before Q = It.</p></details><details><summary>Can I find the Avogadro constant from electrolysis?</summary><p>Yes. L = F ÷ e, where e = 1.60 × 10⁻¹⁹ C is the charge on one electron. Experiments use this to estimate the Avogadro constant.</p></details>
+</article>
+<aside><div class="card">
+<h2>About this tool</h2>
+<p style="margin:0;font-size:15.5px">Free, no sign-up, and it works on phones. Your numbers stay in your browser. Every formula is written out so you can check the answer, and the working is laid out the way examiners and reviewers like to see it.</p>
+<div class="author"><span class="el">MA</span><div>Made and checked by <a href="about.html">Muhammad Amjad</a>, M.Phil. Physical Chemistry, chemistry teacher for 8 years.</div></div>
+<p style="font-size:14px;color:var(--muted);margin:12px 0 0">Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
+</div></aside>
+</div>
+<section class="wrap related" aria-label="Related calculators"><h2 style="font-size:24px;margin:10px 0 14px">More calculators</h2><div class="tiles"><a class="tile" href="enthalpy-change-calculator.html"><i>8</i><b>ΔH</b><span>Enthalpy change</span><small>q = mcΔT to ΔH in kJ/mol</small></a><a class="tile" href="molar-mass-calculator.html"><i>1</i><b>M</b><span>Molar mass</span><small>Any formula, with % composition</small></a><a class="tile" href="moles-calculator.html"><i>2</i><b>n</b><span>Moles</span><small>Mass, solution, gas or particles</small></a><a class="tile" href="percent-yield-calculator.html"><i>3</i><b>%</b><span>Percentage yield</span><small>And theoretical yield from the equation</small></a><a class="tile" href="empirical-formula-calculator.html"><i>4</i><b>EF</b><span>Empirical formula</span><small>From % or masses, plus molecular formula</small></a><a class="tile r" href="scherrer-equation-calculator.html"><i>12</i><b>D</b><span>Scherrer XRD size</span><small>Crystallite size, strain, W–H plot</small></a></div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="color:#fff;font-size:17px">Calculium</b><br>Free chemistry calculators that show the working.<br>Everything runs in your browser. Nothing you type is sent anywhere.</div>
+<nav aria-label="School tools"><a href="molar-mass-calculator.html">Molar mass</a><a href="moles-calculator.html">Moles</a><a href="percent-yield-calculator.html">Percentage yield</a><a href="empirical-formula-calculator.html">Empirical formula</a><a href="molarity-calculator.html">Molarity</a><a href="dilution-calculator.html">Dilution</a><a href="titration-calculator.html">Titration</a><a href="enthalpy-change-calculator.html">Enthalpy change</a><a href="electrolysis-calculator.html">Electrolysis</a><a href="ph-calculator.html">pH</a><a href="ideal-gas-law-calculator.html">Ideal gas law</a></nav>
+<nav aria-label="Research tools"><a href="scherrer-equation-calculator.html">Scherrer XRD size</a><a href="bragg-law-calculator.html">Bragg's law</a><a href="tauc-plot-band-gap-calculator.html">Tauc band gap</a><a href="band-edge-potential-calculator.html">Band edge potentials</a><a href="specific-capacitance-calculator.html">Specific capacitance</a><a href="cv-b-value-calculator.html">CV b-value and Dunn</a><a href="photocatalytic-degradation-calculator.html">Photocatalytic degradation</a><a href="adsorption-isotherm-kinetics-calculator.html">Adsorption</a></nav>
+<nav aria-label="Site"><a href="school-chemistry-calculators.html">All school tools</a><a href="materials-research-calculators.html">All research tools</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<div style="flex-basis:100%">© 2026 Calculium · Made by Muhammad Amjad. Last updated 2026-12-11.</div>
+</div></footer>
+<script src="assets/core.js"></script>
+<script src="assets/tools/electrolysis.js"></script>
+</body>
+</html>

@@ -4,20 +4,30 @@
 
 ## School, O Level and A Level
 
+All school, o level and a level tools: https://muhammadamjadsci-coder.github.io/school-chemistry-calculators.html
+
 - [Molar Mass Calculator](https://muhammadamjadsci-coder.github.io/molar-mass-calculator.html): Type any chemical formula, like CuSO4·5H2O or Ca(OH)2, and get its molar mass in g/mol with full working and the percentage of each element. Free.
 - [Moles Calculator](https://muhammadamjadsci-coder.github.io/moles-calculator.html): Convert grams to moles and back, or find moles from concentration and volume, gas volume at r.t.p., or number of particles. Shows every step. Free.
-- [Molarity Calculator](https://muhammadamjadsci-coder.github.io/molarity-calculator.html): Find the molarity of a solution in mol/dm³ from mass and volume, or the exact mass of solid to weigh out for a solution you need. With steps.
-- [Dilution Calculator (C₁V₁ = C₂V₂)](https://muhammadamjadsci-coder.github.io/dilution-calculator.html): Use C1V1 = C2V2 to find how much stock solution to take, the new concentration or the final volume. Gives a simple mixing recipe and dilution factor.
 - [Percentage Yield Calculator](https://muhammadamjadsci-coder.github.io/percent-yield-calculator.html): Calculate percentage yield from actual and theoretical yield, or find the theoretical yield from the reactant mass and balanced equation. Step-by-step.
 - [Empirical Formula Calculator](https://muhammadamjadsci-coder.github.io/empirical-formula-calculator.html): Turn percentage composition or masses into the empirical formula, and the molecular formula if you know the molar mass. Shows the full table of working.
+- [Molarity Calculator](https://muhammadamjadsci-coder.github.io/molarity-calculator.html): Find the molarity of a solution in mol/dm³ from mass and volume, or the exact mass of solid to weigh out for a solution you need. With steps.
+- [Dilution Calculator (C₁V₁ = C₂V₂)](https://muhammadamjadsci-coder.github.io/dilution-calculator.html): Use C1V1 = C2V2 to find how much stock solution to take, the new concentration or the final volume. Gives a simple mixing recipe and dilution factor.
+- [Titration Calculator](https://muhammadamjadsci-coder.github.io/titration-calculator.html): Enter your titres, burette concentration and equation ratio. Picks concordant titres, finds the mean, and works out the concentration and mass, Cambridge style.
+- [Enthalpy Change Calculator (q = mcΔT)](https://muhammadamjadsci-coder.github.io/enthalpy-change-calculator.html): Calculate the enthalpy change of a reaction or of combustion from temperature change with q = mcΔT, with the correct sign and kJ per mole. Free, step-by-step.
+- [Electrolysis Calculator](https://muhammadamjadsci-coder.github.io/electrolysis-calculator.html): Find the mass of metal deposited, the volume of gas at r.t.p., or the time needed in electrolysis, using Q = It and the Faraday constant. Step-by-step working.
 - [pH Calculator](https://muhammadamjadsci-coder.github.io/ph-calculator.html): Calculate pH for strong acids and bases, weak acids from Ka or pKa, and buffers. Convert between pH, pOH, [H+] and [OH-]. Shows each step.
 - [Ideal Gas Law Calculator (PV = nRT)](https://muhammadamjadsci-coder.github.io/ideal-gas-law-calculator.html): Solve PV = nRT for pressure, volume, moles or temperature. Accepts kPa, atm, bar, cm³, dm³ and °C, converts to SI for you, and finds molar mass.
 
 ## Materials research lab
 
+All materials research lab tools: https://muhammadamjadsci-coder.github.io/materials-research-calculators.html
+
 - [Scherrer Equation Calculator for XRD Crystallite Size](https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html): Paste XRD peak positions and FWHM to get crystallite size per peak and on average, plus d-spacing, dislocation density, microstrain and a Williamson–Hall plot.
 - [Bragg's Law Calculator: d-Spacing and Lattice Constant](https://muhammadamjadsci-coder.github.io/bragg-law-calculator.html): Convert XRD 2θ peak positions to d-spacing and back with Bragg's law, and find the cubic lattice constant a from any indexed (hkl) peak. With steps.
 - [Tauc Plot Band Gap Calculator](https://muhammadamjadsci-coder.github.io/tauc-plot-band-gap-calculator.html): Paste UV-Vis absorbance or diffuse reflectance data. Get the Tauc plot, Kubelka–Munk conversion, an automatic linear fit and the band gap in eV.
+- [Band Edge Potential Calculator (E<sub>CB</sub> and E<sub>VB</sub>)](https://muhammadamjadsci-coder.github.io/band-edge-potential-calculator.html): Calculate conduction and valence band edge potentials of a semiconductor from its formula and band gap with the Mulliken electronegativity method. Diagram and heterojunction type.
 - [Specific Capacitance Calculator (GCD and CV)](https://muhammadamjadsci-coder.github.io/specific-capacitance-calculator.html): Calculate specific capacitance in F/g from charge–discharge (GCD) or CV data. Also gives capacity in mAh/g, energy density, power density and rate capability.
+- [CV b-Value and Capacitive Contribution Calculator](https://muhammadamjadsci-coder.github.io/cv-b-value-calculator.html): Find the b-value from peak current versus scan rate, and split current into capacitive and diffusion-controlled parts with the Dunn method (k1v + k2v^1/2).
 - [Photocatalytic Degradation Calculator](https://muhammadamjadsci-coder.github.io/photocatalytic-degradation-calculator.html): Paste time and concentration data for one or more catalysts. Get % degradation, pseudo-first-order rate constant k, R², half-life and plots. Free.
+- [Adsorption Calculator: Capacity, Isotherms and Kinetics](https://muhammadamjadsci-coder.github.io/adsorption-isotherm-kinetics-calculator.html): Calculate adsorption capacity qe and removal, and fit Langmuir, Freundlich and Temkin isotherms and pseudo-first, pseudo-second order and intraparticle diffusion kinetics.
 

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Band Edge Potential Calculator (ECB, EVB) from Electronegativity</title>
+<meta name="claude:search" content="A free band edge potentials calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. Dark blue title band with white panels and magenta results.">
+<meta name="description" content="Calculate conduction and valence band edge potentials of a semiconductor from its formula and band gap with the Mulliken electronegativity method. Diagram and heterojunction type.">
+<link rel="canonical" href="https://muhammadamjadsci-coder.github.io/band-edge-potential-calculator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Muhammad Amjad">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calculium">
+<meta property="og:title" content="Band Edge Potential Calculator (ECB, EVB) from Electronegativity">
+<meta property="og:description" content="Calculate conduction and valence band edge potentials of a semiconductor from its formula and band gap with the Mulliken electronegativity method. Diagram and heterojunction type.">
+<meta property="og:url" content="https://muhammadamjadsci-coder.github.io/band-edge-potential-calculator.html">
+<meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Band Edge Potential Calculator (E<sub>CB<\/sub> and E<sub>VB<\/sub>)", "url": "https://muhammadamjadsci-coder.github.io/band-edge-potential-calculator.html", "description": "Calculate conduction and valence band edge potentials of a semiconductor from its formula and band gap with the Mulliken electronegativity method. Diagram and heterojunction type.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-11"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Band edge potentials", "item": "https://muhammadamjadsci-coder.github.io/band-edge-potential-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do the electronegativity values come from?", "acceptedAnswer": {"@type": "Answer", "text": "The stored values are absolute (Mulliken) electronegativities of the atoms, the mean of the first ionisation energy and the electron affinity, from Pearson (Inorganic Chemistry, 1988). These are the values most photocatalysis papers use."}}, {"@type": "Question", "name": "Should E_e be 4.5 or 4.44 eV?", "acceptedAnswer": {"@type": "Answer", "text": "Both appear in papers. 4.5 eV is the most common. Choose one, state it in your methods, and use it for every material."}}, {"@type": "Question", "name": "What is the difference between type-II and a Z-scheme?", "acceptedAnswer": {"@type": "Answer", "text": "Both start from the same staggered band line-up. In type-II, electrons and holes move to the less powerful bands. In a direct Z-scheme, the weak electrons and holes recombine at the interface, which keeps the strongest electrons and holes. Radical trapping tests (for example with p-benzoquinone and isopropanol) show which path happens."}}, {"@type": "Question", "name": "Does pH change the band edges?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For most oxides the edges move about 0.059 V more negative for each unit increase in pH. The calculator gives values for the NHE scale at pH 0."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Calculium home"><span class="el">Cc</span>Calculium</a>
+<nav class="nav" aria-label="Main"><a href="school-chemistry-calculators.html">School tools</a><a href="materials-research-calculators.html">Research tools</a><a href="about.html">About</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="crumbs"><a href="index.html">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › Band edge potentials</p>
+<h1>Band Edge Potential Calculator (E<sub>CB</sub> and E<sub>VB</sub>)</h1>
+<p>Type a formula and its band gap. The calculator finds the Mulliken electronegativity, the conduction and valence band edges, which radicals can form, and the heterojunction type for two materials.</p>
+</div></section>
+<div class="wrap"><section class="tool" aria-label="Calculator">
+<form class="inputs" id="f" autocomplete="off">
+  <div class="row">
+    <div><label for="a-f">Material 1 formula</label><input id="a-f" value="TiO2" spellcheck="false" autocapitalize="off"></div>
+    <div><label for="a-g">Band gap E<sub>g</sub> (eV)</label><input id="a-g" value="3.20" inputmode="decimal"></div>
+    <div><label for="a-x">or type χ (eV)</label><input id="a-x" inputmode="decimal" placeholder="from formula"></div>
+  </div>
+  <div class="row">
+    <div><label for="b-f">Material 2 (optional, for a heterojunction)</label><input id="b-f" value="WO3" spellcheck="false" autocapitalize="off"></div>
+    <div><label for="b-g">Band gap E<sub>g</sub> (eV)</label><input id="b-g" value="2.70" inputmode="decimal"></div>
+    <div><label for="b-x">or type χ (eV)</label><input id="b-x" inputmode="decimal" placeholder="from formula"></div>
+  </div>
+  <div class="row">
+    <div><label for="ee">Free-electron energy E<sub>e</sub> vs NHE</label><select id="ee"><option value="4.5">4.5 eV (most papers)</option><option value="4.44">4.44 eV</option></select></div>
+  </div>
+  <p class="hint">Get E<sub>g</sub> from our <a href="tauc-plot-band-gap-calculator.html">Tauc plot calculator</a>. Clear material 2 to study one material.</p>
+  <div class="btns"><button class="btn">Calculate</button></div>
+</form>
+<div class="out" aria-live="polite"><div id="out"></div></div>
+</section></div>
+<div class="wrap article">
+<article>
+<h2>How to use this calculator</h2>
+<ol><li>Type the formula of your semiconductor (for example TiO2, ZnO, MnFe2O4) and its band gap from a Tauc plot.</li>
+<li>Add a second material to see how the two line up in a heterojunction.</li>
+<li>If an element has no stored value, type the electronegativity χ of the whole material instead.</li></ol>
+<h2>The method</h2>
+<div class="formula">χ = (χ<sub>A</sub><sup>a</sup> × χ<sub>B</sub><sup>b</sup> × χ<sub>C</sub><sup>c</sup>)<sup>1/(a+b+c)</sup></div>
+<div class="formula">E<sub>CB</sub> = χ − E<sub>e</sub> − ½E<sub>g</sub> &nbsp;&nbsp; E<sub>VB</sub> = E<sub>CB</sub> + E<sub>g</sub></div>
+<p>χ of the material is the geometric mean of the absolute electronegativities of its atoms. E<sub>e</sub> is the energy of a free electron on the hydrogen scale, about 4.5 eV. The result is the band edge potential in volts against the normal hydrogen electrode (NHE).</p>
+<h2>Worked example: TiO₂</h2>
+<div class="example"><ul><li>χ(Ti) = 3.45 eV, χ(O) = 7.54 eV</li><li>χ(TiO₂) = (3.45 × 7.54²)<sup>1/3</sup> = 5.81 eV</li><li>E<sub>CB</sub> = 5.81 − 4.5 − 1.60 = <b>−0.29 V</b></li><li>E<sub>VB</sub> = −0.29 + 3.20 = <b>+2.91 V</b> vs NHE</li></ul>
+<p>The valence band is far more positive than +1.99 V, so TiO₂ holes can make hydroxyl radicals (•OH), which is why TiO₂ is such a strong oxidising photocatalyst.</p></div>
+<h2>Reading the diagram</h2>
+<p>Think of the diagram as a ladder. Electrons in the conduction band can only step down to a level below them, and holes in the valence band can only grab electrons from a level above them. So a reaction happens only if the conduction band is above (more negative than) its reduction level, or the valence band is below (more positive than) its oxidation level.</p>
+<h2>Check before you publish</h2>
+<ul><li>E<sub>g</sub> = E<sub>VB</sub> − E<sub>CB</sub>. Writing it as E<sub>CB</sub> − E<sub>VB</sub> gives a negative gap, a common slip in manuscripts.</li><li>This method gives an estimate. Back it up with Mott–Schottky plots or XPS valence band spectra where you can.</li><li>Use the same E<sub>e</sub> and the same reference (NHE) for every material you compare.</li></ul>
+<h2>Frequently asked questions</h2>
+<details><summary>Where do the electronegativity values come from?</summary><p>The stored values are absolute (Mulliken) electronegativities of the atoms, the mean of the first ionisation energy and the electron affinity, from Pearson (Inorganic Chemistry, 1988). These are the values most photocatalysis papers use.</p></details><details><summary>Should E_e be 4.5 or 4.44 eV?</summary><p>Both appear in papers. 4.5 eV is the most common. Choose one, state it in your methods, and use it for every material.</p></details><details><summary>What is the difference between type-II and a Z-scheme?</summary><p>Both start from the same staggered band line-up. In type-II, electrons and holes move to the less powerful bands. In a direct Z-scheme, the weak electrons and holes recombine at the interface, which keeps the strongest electrons and holes. Radical trapping tests (for example with p-benzoquinone and isopropanol) show which path happens.</p></details><details><summary>Does pH change the band edges?</summary><p>Yes. For most oxides the edges move about 0.059 V more negative for each unit increase in pH. The calculator gives values for the NHE scale at pH 0.</p></details>
+</article>
+<aside><div class="card">
+<h2>About this tool</h2>
+<p style="margin:0;font-size:15.5px">Free, no sign-up, and it works on phones. Your numbers stay in your browser. Every formula is written out so you can check the answer, and the working is laid out the way examiners and reviewers like to see it.</p>
+<div class="author"><span class="el">MA</span><div>Made and checked by <a href="about.html">Muhammad Amjad</a>, M.Phil. Physical Chemistry, chemistry teacher for 8 years.</div></div>
+<p style="font-size:14px;color:var(--muted);margin:12px 0 0">Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
+</div></aside>
+</div>
+<section class="wrap related" aria-label="Related calculators"><h2 style="font-size:24px;margin:10px 0 14px">More calculators</h2><div class="tiles"><a class="tile r" href="tauc-plot-band-gap-calculator.html"><i>14</i><b>E<sub>g</sub></b><span>Tauc band gap</span><small>Band gap from UV-Vis or DRS data</small></a><a class="tile r" href="scherrer-equation-calculator.html"><i>12</i><b>D</b><span>Scherrer XRD size</span><small>Crystallite size, strain, W–H plot</small></a><a class="tile r" href="bragg-law-calculator.html"><i>13</i><b>d</b><span>Bragg's law</span><small>d-spacing and lattice constant</small></a><a class="tile r" href="specific-capacitance-calculator.html"><i>16</i><b>C<sub>s</sub></b><span>Specific capacitance</span><small>From GCD or CV, with Ragone values</small></a><a class="tile r" href="cv-b-value-calculator.html"><i>17</i><b>b</b><span>CV b-value and Dunn</span><small>Capacitive vs diffusion share</small></a><a class="tile" href="molar-mass-calculator.html"><i>1</i><b>M</b><span>Molar mass</span><small>Any formula, with % composition</small></a></div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="color:#fff;font-size:17px">Calculium</b><br>Free chemistry calculators that show the working.<br>Everything runs in your browser. Nothing you type is sent anywhere.</div>
+<nav aria-label="School tools"><a href="molar-mass-calculator.html">Molar mass</a><a href="moles-calculator.html">Moles</a><a href="percent-yield-calculator.html">Percentage yield</a><a href="empirical-formula-calculator.html">Empirical formula</a><a href="molarity-calculator.html">Molarity</a><a href="dilution-calculator.html">Dilution</a><a href="titration-calculator.html">Titration</a><a href="enthalpy-change-calculator.html">Enthalpy change</a><a href="electrolysis-calculator.html">Electrolysis</a><a href="ph-calculator.html">pH</a><a href="ideal-gas-law-calculator.html">Ideal gas law</a></nav>
+<nav aria-label="Research tools"><a href="scherrer-equation-calculator.html">Scherrer XRD size</a><a href="bragg-law-calculator.html">Bragg's law</a><a href="tauc-plot-band-gap-calculator.html">Tauc band gap</a><a href="band-edge-potential-calculator.html">Band edge potentials</a><a href="specific-capacitance-calculator.html">Specific capacitance</a><a href="cv-b-value-calculator.html">CV b-value and Dunn</a><a href="photocatalytic-degradation-calculator.html">Photocatalytic degradation</a><a href="adsorption-isotherm-kinetics-calculator.html">Adsorption</a></nav>
+<nav aria-label="Site"><a href="school-chemistry-calculators.html">All school tools</a><a href="materials-research-calculators.html">All research tools</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<div style="flex-basis:100%">© 2026 Calculium · Made by Muhammad Amjad. Last updated 2026-12-11.</div>
+</div></footer>
+<script src="assets/core.js"></script>
+<script src="assets/tools/band-edge.js"></script>
+</body>
+</html>

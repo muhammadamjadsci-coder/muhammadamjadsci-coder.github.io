@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV b-Value Calculator and Dunn Capacitive Contribution</title>
+<meta name="claude:search" content="A free cv b-value and dunn calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. Dark blue title band with white panels and magenta results.">
+<meta name="description" content="Find the b-value from peak current versus scan rate, and split current into capacitive and diffusion-controlled parts with the Dunn method (k1v + k2v^1/2).">
+<link rel="canonical" href="https://muhammadamjadsci-coder.github.io/cv-b-value-calculator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Muhammad Amjad">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calculium">
+<meta property="og:title" content="CV b-Value Calculator and Dunn Capacitive Contribution">
+<meta property="og:description" content="Find the b-value from peak current versus scan rate, and split current into capacitive and diffusion-controlled parts with the Dunn method (k1v + k2v^1/2).">
+<meta property="og:url" content="https://muhammadamjadsci-coder.github.io/cv-b-value-calculator.html">
+<meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CV b-Value and Capacitive Contribution Calculator", "url": "https://muhammadamjadsci-coder.github.io/cv-b-value-calculator.html", "description": "Find the b-value from peak current versus scan rate, and split current into capacitive and diffusion-controlled parts with the Dunn method (k1v + k2v^1/2).", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-11"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "CV b-value and Dunn", "item": "https://muhammadamjadsci-coder.github.io/cv-b-value-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What b-value means a supercapacitor?", "acceptedAnswer": {"@type": "Answer", "text": "b close to 1 means capacitive behaviour, either double-layer or pseudocapacitive. Values between 0.5 and 1 mean both mechanisms contribute."}}, {"@type": "Question", "name": "Should I use the anodic or cathodic peak?", "acceptedAnswer": {"@type": "Answer", "text": "Either, but the same one throughout. Many papers report both."}}, {"@type": "Question", "name": "Why does the capacitive share increase with scan rate?", "acceptedAnswer": {"@type": "Answer", "text": "The diffusion part grows with v<sup>½<\/sup> while the capacitive part grows with v, so at fast sweeps the capacitive part takes a larger share."}}, {"@type": "Question", "name": "Can I use current density instead of current?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The b-value and the capacitive percentage do not depend on the units, as long as you use the same units for every point."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Calculium home"><span class="el">Cc</span>Calculium</a>
+<nav class="nav" aria-label="Main"><a href="school-chemistry-calculators.html">School tools</a><a href="materials-research-calculators.html">Research tools</a><a href="about.html">About</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="crumbs"><a href="index.html">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › CV b-value and Dunn</p>
+<h1>CV b-Value and Capacitive Contribution Calculator</h1>
+<p>Paste peak currents at several scan rates to get the b-value, or currents at one potential to split charge storage into capacitive and diffusion-controlled parts with the Dunn method.</p>
+</div></section>
+<div class="wrap"><section class="tool" aria-label="Calculator">
+<form class="inputs" id="f" autocomplete="off">
+  <div class="tabs" role="tablist" id="tb">
+    <button type="button" role="tab" aria-selected="true" aria-controls="p-b">b-value</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-d">Capacitive contribution (Dunn)</button>
+  </div>
+  <div class="pane" id="p-b">
+    <label for="b-d">Scan rate v (mV/s) and peak current i<sub>p</sub> (mA), one per line</label>
+    <textarea id="b-d" spellcheck="false" style="min-height:130px">5     1.59
+10    2.62
+20    4.32
+50    8.36
+100   13.77</textarea>
+    <p class="hint">Use the same peak (anodic or cathodic) at every scan rate. Sample numbers are made up.</p>
+  </div>
+  <div class="pane" id="p-d" hidden>
+    <label for="d-d">Scan rate v (mV/s) and current i (mA) at one fixed potential, one per line</label>
+    <textarea id="d-d" spellcheck="false" style="min-height:130px">5     1.59
+10    2.40
+20    3.68
+50    6.74
+100   11.00</textarea>
+    <p class="hint">Read the current at the same potential (for example 0.30 V) on each CV curve. Sample numbers are made up.</p>
+  </div>
+  <div class="btns"><button class="btn">Calculate</button></div>
+</form>
+<div class="out" aria-live="polite"><div id="out"></div></div>
+</section></div>
+<div class="wrap article">
+<article>
+<h2>How to use this calculator</h2>
+<ol><li><b>b-value:</b> paste each scan rate (mV/s) with the peak current (mA) of the same peak.</li>
+<li><b>Dunn method:</b> paste each scan rate with the current read at one fixed potential.</li></ol>
+<h2>The b-value</h2>
+<div class="formula">i<sub>p</sub> = a v<sup>b</sup> &nbsp;&nbsp; log i<sub>p</sub> = log a + b log v</div>
+<p>The slope of log i<sub>p</sub> against log v is b. A b near 0.5 means the reaction is limited by ions diffusing into the material, like a battery. A b near 1 means charge is stored at or near the surface, like a capacitor. Think of a car park: if cars must drive deep inside, entry slows as traffic grows (b ≈ 0.5); if they park at the edge, entry keeps up with traffic (b ≈ 1).</p>
+<h2>The Dunn method</h2>
+<div class="formula">i(V) = k₁v + k₂v<sup>½</sup> &nbsp;&nbsp; i/v<sup>½</sup> = k₁v<sup>½</sup> + k₂</div>
+<p>k₁v is the capacitive current and k₂v<sup>½</sup> the diffusion-controlled current. The capacitive share usually rises with scan rate, because diffusion cannot keep up at fast sweeps.</p>
+<h2>Worked example</h2>
+<div class="example"><p>Peak currents of 1.59, 2.62, 4.32, 8.36 and 13.77 mA at 5, 10, 20, 50 and 100 mV/s give a slope of log i against log v of <b>b ≈ 0.72</b>: charge storage is a mix of capacitive and diffusion-controlled processes, typical of pseudocapacitive oxides such as MnFe₂O₄.</p></div>
+<h2>Tips</h2>
+<ul><li>Use the same peak at every scan rate, and stop before the peaks become badly distorted.</li><li>For the shaded capacitive area on a CV plot, repeat the Dunn fit at many potentials across the window.</li><li>Large iR drop at fast scan rates pushes b down, so keep the electrode thin and the electrolyte conductive.</li></ul>
+<h2>Frequently asked questions</h2>
+<details><summary>What b-value means a supercapacitor?</summary><p>b close to 1 means capacitive behaviour, either double-layer or pseudocapacitive. Values between 0.5 and 1 mean both mechanisms contribute.</p></details><details><summary>Should I use the anodic or cathodic peak?</summary><p>Either, but the same one throughout. Many papers report both.</p></details><details><summary>Why does the capacitive share increase with scan rate?</summary><p>The diffusion part grows with v<sup>½</sup> while the capacitive part grows with v, so at fast sweeps the capacitive part takes a larger share.</p></details><details><summary>Can I use current density instead of current?</summary><p>Yes. The b-value and the capacitive percentage do not depend on the units, as long as you use the same units for every point.</p></details>
+</article>
+<aside><div class="card">
+<h2>About this tool</h2>
+<p style="margin:0;font-size:15.5px">Free, no sign-up, and it works on phones. Your numbers stay in your browser. Every formula is written out so you can check the answer, and the working is laid out the way examiners and reviewers like to see it.</p>
+<div class="author"><span class="el">MA</span><div>Made and checked by <a href="about.html">Muhammad Amjad</a>, M.Phil. Physical Chemistry, chemistry teacher for 8 years.</div></div>
+<p style="font-size:14px;color:var(--muted);margin:12px 0 0">Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
+</div></aside>
+</div>
+<section class="wrap related" aria-label="Related calculators"><h2 style="font-size:24px;margin:10px 0 14px">More calculators</h2><div class="tiles"><a class="tile r" href="specific-capacitance-calculator.html"><i>16</i><b>C<sub>s</sub></b><span>Specific capacitance</span><small>From GCD or CV, with Ragone values</small></a><a class="tile r" href="scherrer-equation-calculator.html"><i>12</i><b>D</b><span>Scherrer XRD size</span><small>Crystallite size, strain, W–H plot</small></a><a class="tile r" href="bragg-law-calculator.html"><i>13</i><b>d</b><span>Bragg's law</span><small>d-spacing and lattice constant</small></a><a class="tile r" href="tauc-plot-band-gap-calculator.html"><i>14</i><b>E<sub>g</sub></b><span>Tauc band gap</span><small>Band gap from UV-Vis or DRS data</small></a><a class="tile r" href="band-edge-potential-calculator.html"><i>15</i><b>E<sub>CB</sub></b><span>Band edge potentials</span><small>E_CB and E_VB from χ, with diagram</small></a><a class="tile" href="molar-mass-calculator.html"><i>1</i><b>M</b><span>Molar mass</span><small>Any formula, with % composition</small></a></div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="color:#fff;font-size:17px">Calculium</b><br>Free chemistry calculators that show the working.<br>Everything runs in your browser. Nothing you type is sent anywhere.</div>
+<nav aria-label="School tools"><a href="molar-mass-calculator.html">Molar mass</a><a href="moles-calculator.html">Moles</a><a href="percent-yield-calculator.html">Percentage yield</a><a href="empirical-formula-calculator.html">Empirical formula</a><a href="molarity-calculator.html">Molarity</a><a href="dilution-calculator.html">Dilution</a><a href="titration-calculator.html">Titration</a><a href="enthalpy-change-calculator.html">Enthalpy change</a><a href="electrolysis-calculator.html">Electrolysis</a><a href="ph-calculator.html">pH</a><a href="ideal-gas-law-calculator.html">Ideal gas law</a></nav>
+<nav aria-label="Research tools"><a href="scherrer-equation-calculator.html">Scherrer XRD size</a><a href="bragg-law-calculator.html">Bragg's law</a><a href="tauc-plot-band-gap-calculator.html">Tauc band gap</a><a href="band-edge-potential-calculator.html">Band edge potentials</a><a href="specific-capacitance-calculator.html">Specific capacitance</a><a href="cv-b-value-calculator.html">CV b-value and Dunn</a><a href="photocatalytic-degradation-calculator.html">Photocatalytic degradation</a><a href="adsorption-isotherm-kinetics-calculator.html">Adsorption</a></nav>
+<nav aria-label="Site"><a href="school-chemistry-calculators.html">All school tools</a><a href="materials-research-calculators.html">All research tools</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<div style="flex-basis:100%">© 2026 Calculium · Made by Muhammad Amjad. Last updated 2026-12-11.</div>
+</div></footer>
+<script src="assets/core.js"></script>
+<script src="assets/tools/b-value.js"></script>
+</body>
+</html>

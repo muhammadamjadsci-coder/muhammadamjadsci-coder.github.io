@@ -140,3 +140,9 @@ footer nav{display:flex;gap:14px;flex-wrap:wrap}
 .demo .big{font-size:clamp(34px,4vw,46px);color:#d10f57;margin:0 0 6px}
 .demo .res-label{color:#4a5571;font-size:15px;margin:0}
 td:first-child{white-space:nowrap}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.jump a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-size:15px;min-height:40px}
+.jump a:hover,.jump a:focus-visible{background:var(--band2)}
+.hub-list{margin:16px 0 0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.hub-list li{margin:6px 0;max-width:80ch}
+.hub-list a{font-weight:700}
