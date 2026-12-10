@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Calculium and its author, Muhammad Amjad</title>
+<script>(function(){try{var t=localStorage.getItem('calculium-theme');if(t==='light'||t==='dark'||t==='sepia')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <meta name="claude:search" content="Calculium is made by Muhammad Amjad, a physical chemist and Cambridge chemistry teacher. Background, research and how the calculators are checked.">
 <meta name="description" content="Calculium is made by Muhammad Amjad, a physical chemist and Cambridge chemistry teacher. Background, research and how the calculators are checked.">
 <link rel="canonical" href="https://muhammadamjadsci-coder.github.io/about.html">
@@ -17,22 +18,30 @@
 <meta property="og:url" content="https://muhammadamjadsci-coder.github.io/about.html">
 <meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculium logo, an element tile with atomic number 119 and the symbol Cc">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1f4b">
+<meta name="theme-color" content="#111a33">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/atkinson-next-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Muhammad Amjad", "jobTitle": "Physical chemist and chemistry teacher", "alumniOf": {"@type": "CollegeOrUniversity", "name": "The Islamia University of Bahawalpur"}, "knowsAbout": ["Physical chemistry", "Spinel ferrites", "Photocatalysis", "Supercapacitors", "X-ray diffraction", "Machine learning for materials"], "email": "muhammadamjad.sci@gmail.com", "sameAs": ["https://github.com/muhammadamjad9200/Python-for-chemists"]}}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="Calculium home"><span class="el">Cc</span>Calculium</a>
-<nav class="nav" aria-label="Main"><a href="school-chemistry-calculators.html">School tools</a><a href="materials-research-calculators.html">Research tools</a><a href="about.html">About</a></nav>
+<a class="brand" href="index.html" aria-label="Calculium home"><img src="assets/logo-header.svg" alt="Calculium" width="147" height="38"></a>
+<nav class="nav" aria-label="Main"><a href="school-chemistry-calculators.html">School tools</a><a href="materials-research-calculators.html">Research tools</a><a href="about.html" aria-current="page">About</a></nav>
+<div class="theme"><button class="theme-btn" id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="theme-label">Theme</span></button>
+<div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
+<button type="button" role="menuitemradio" data-t="auto" aria-checked="true"><i class="sw"></i><span>Auto<small>Match my device</small></span></button>
+<button type="button" role="menuitemradio" data-t="light" aria-checked="false"><i class="sw light"></i><span>Light<small>Lab paper</small></span></button>
+<button type="button" role="menuitemradio" data-t="dark" aria-checked="false"><i class="sw dark"></i><span>Dark<small>Night lab, easy on the eyes</small></span></button>
+<button type="button" role="menuitemradio" data-t="sepia" aria-checked="false"><i class="sw sepia"></i><span>Sepia<small>Warm paper for long reading</small></span></button>
+</div></div>
 </div></header>
-<main><section class="hero" style="padding-bottom:40px"><div class="wrap"><p class="crumbs"><a href="index.html">Calculium</a> › About Calculium</p><h1>About Calculium</h1></div></section><div class="wrap prose">
+<main id="main"><section class="hero band" style="padding-bottom:44px"><div class="wrap"><p class="crumbs"><a href="index.html">Calculium</a> › About Calculium</p><h1>About Calculium</h1></div></section><div class="wrap prose">
 <p>Hi, I am Muhammad Amjad. I built Calculium because students and young researchers waste hours on calculations that a good tool can do in seconds, and most online calculators give an answer without showing how it was reached.</p>
 <h2>My background</h2>
 <ul>
@@ -47,10 +56,14 @@
 <p>Every calculator is tested against worked examples calculated by hand, and the methods follow standard textbooks and common journal practice. Atomic masses are IUPAC standard atomic weights. Each page shows its formula and full working, so you can always check the answer yourself.</p>
 <p>If you find a mistake, please <a href="contact.html">tell me</a>. I fix errors quickly.</p>
 </div></main><footer><div class="wrap">
-<div><b style="color:#fff;font-size:17px">Calculium</b><br>Free chemistry calculators that show the working.<br>Everything runs in your browser. Nothing you type is sent anywhere.</div>
-<nav aria-label="School tools"><a href="molar-mass-calculator.html">Molar mass</a><a href="moles-calculator.html">Moles</a><a href="percent-yield-calculator.html">Percentage yield</a><a href="empirical-formula-calculator.html">Empirical formula</a><a href="molarity-calculator.html">Molarity</a><a href="dilution-calculator.html">Dilution</a><a href="titration-calculator.html">Titration</a><a href="enthalpy-change-calculator.html">Enthalpy change</a><a href="electrolysis-calculator.html">Electrolysis</a><a href="ph-calculator.html">pH</a><a href="ideal-gas-law-calculator.html">Ideal gas law</a></nav>
-<nav aria-label="Research tools"><a href="scherrer-equation-calculator.html">Scherrer XRD size</a><a href="bragg-law-calculator.html">Bragg's law</a><a href="tauc-plot-band-gap-calculator.html">Tauc band gap</a><a href="band-edge-potential-calculator.html">Band edge potentials</a><a href="specific-capacitance-calculator.html">Specific capacitance</a><a href="cv-b-value-calculator.html">CV b-value and Dunn</a><a href="photocatalytic-degradation-calculator.html">Photocatalytic degradation</a><a href="adsorption-isotherm-kinetics-calculator.html">Adsorption</a></nav>
-<nav aria-label="Site"><a href="school-chemistry-calculators.html">All school tools</a><a href="materials-research-calculators.html">All research tools</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
-<div style="flex-basis:100%">© 2026 Calculium · Made by Muhammad Amjad. Last updated 2026-12-11.</div>
+<div class="foot">
+<div><img src="assets/logo-footer.svg" alt="Calculium" width="154" height="40" loading="lazy"><p style="margin:0">Element 119: free chemistry calculators that show the working. Everything runs in your browser, and nothing you type is sent anywhere.</p>
+<p style="margin:12px 0 0"><a href="school-chemistry-calculators.html">All school tools</a> · <a href="materials-research-calculators.html">All research tools</a></p></div>
+<div><h2>School tools</h2><nav aria-label="School tools"><a href="molar-mass-calculator.html">Molar mass</a><a href="moles-calculator.html">Moles</a><a href="percent-yield-calculator.html">Percentage yield</a><a href="empirical-formula-calculator.html">Empirical formula</a><a href="molarity-calculator.html">Molarity</a><a href="dilution-calculator.html">Dilution</a><a href="titration-calculator.html">Titration</a><a href="enthalpy-change-calculator.html">Enthalpy change</a><a href="electrolysis-calculator.html">Electrolysis</a><a href="ph-calculator.html">pH</a><a href="ideal-gas-law-calculator.html">Ideal gas law</a></nav></div>
+<div><h2>Research tools</h2><nav aria-label="Research tools"><a href="scherrer-equation-calculator.html">Scherrer XRD size</a><a href="bragg-law-calculator.html">Bragg's law</a><a href="tauc-plot-band-gap-calculator.html">Tauc band gap</a><a href="band-edge-potential-calculator.html">Band edge potentials</a><a href="specific-capacitance-calculator.html">Specific capacitance</a><a href="cv-b-value-calculator.html">CV b-value and Dunn</a><a href="photocatalytic-degradation-calculator.html">Photocatalytic degradation</a><a href="adsorption-isotherm-kinetics-calculator.html">Adsorption</a></nav></div>
+<div><h2>Calculium</h2><nav aria-label="Site"><a href="about.html">About the author</a><a href="contact.html">Contact and corrections</a><a href="privacy.html">Privacy</a><a href="contact.html">Suggest a calculator</a></nav></div>
+</div>
+<div class="legal">© 2026 Calculium · Made and checked by Muhammad Amjad, M.Phil. Physical Chemistry. Last updated 2026-12-11.</div>
 </div></footer>
+<script src="assets/site.js?v=2" defer></script>
 </body></html>
