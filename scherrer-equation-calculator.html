@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scherrer Equation Calculator: XRD Crystallite Size</title>
+<title>Scherrer Equation Calculator for XRD Crystallite Size</title>
 <script>(function(){try{var t=localStorage.getItem('calculium-theme');if(t==='light'||t==='dark'||t==='sepia')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
-<meta name="claude:search" content="A free scherrer xrd size calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. A navy graph-paper title band with a periodic-table element card, a white calculator panel with pink results, and a rainbow universal-indicator stripe under the header.">
-<meta name="description" content="Paste XRD peak positions and FWHM to get crystallite size per peak and on average, plus d-spacing, dislocation density, microstrain and a W–H plot.">
+<meta name="description" content="Paste 2θ and FWHM from Excel or Origin. Calculate crystallite size in nm for each XRD peak, correct instrument broadening and export a Williamson–Hall plot.">
 <link rel="canonical" href="https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Muhammad Amjad">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calculium">
-<meta property="og:title" content="Scherrer Equation Calculator: XRD Crystallite Size">
-<meta property="og:description" content="Paste XRD peak positions and FWHM to get crystallite size per peak and on average, plus d-spacing, dislocation density, microstrain and a W–H plot.">
+<meta property="og:title" content="Scherrer Equation Calculator for XRD Crystallite Size">
+<meta property="og:description" content="Paste 2θ and FWHM from Excel or Origin. Calculate crystallite size in nm for each XRD peak, correct instrument broadening and export a Williamson–Hall plot.">
 <meta property="og:url" content="https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html">
 <meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -26,12 +25,12 @@
 <link rel="preload" href="assets/fonts/atkinson-next-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Scherrer Equation Calculator for XRD Crystallite Size", "url": "https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html", "description": "Paste XRD peak positions and FWHM to get crystallite size per peak and on average, plus d-spacing, dislocation density, microstrain and a W–H plot.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-11"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Scherrer XRD size", "item": "https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which value of K should I use?", "acceptedAnswer": {"@type": "Answer", "text": "0.9 is the usual choice and is fine for most reports. 0.89 is often used for spherical crystals and 0.94 for cubic ones. Whatever you choose, state it in your methods."}}, {"@type": "Question", "name": "Why is the size different for each peak?", "acceptedAnswer": {"@type": "Answer", "text": "Crystals are not always the same size in every direction, and strain broadens some peaks more than others. Report the average of several strong peaks, or use the Williamson–Hall plot to separate size from strain."}}, {"@type": "Question", "name": "Is crystallite size the same as particle size?", "acceptedAnswer": {"@type": "Answer", "text": "No. A particle seen in SEM or TEM may contain several crystallites, so particle sizes are usually larger than Scherrer sizes."}}, {"@type": "Question", "name": "What is the Williamson–Hall method?", "acceptedAnswer": {"@type": "Answer", "text": "It plots β cos θ against 4 sin θ for several peaks. The slope gives the strain and the intercept gives Kλ ÷ D. The calculator draws it when you enter three or more peaks."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Scherrer Equation Calculator for XRD Crystallite Size", "url": "https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html", "description": "Paste 2θ and FWHM from Excel or Origin. Calculate crystallite size in nm for each XRD peak, correct instrument broadening and export a Williamson–Hall plot.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-25"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Scherrer XRD size", "item": "https://muhammadamjadsci-coder.github.io/scherrer-equation-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which value of K should I use?", "acceptedAnswer": {"@type": "Answer", "text": "K = 0.9 is a common estimate. The appropriate value depends on domain shape, reflection and how the width is defined. Report K and the width convention with your result."}}, {"@type": "Question", "name": "Why is the size different for each peak?", "acceptedAnswer": {"@type": "Answer", "text": "Crystals are not always the same size in every direction, and strain broadens some peaks more than others. Report the average of several strong peaks, or use the Williamson–Hall plot to separate size from strain."}}, {"@type": "Question", "name": "Is crystallite size the same as particle size?", "acceptedAnswer": {"@type": "Answer", "text": "No. A particle seen in SEM or TEM may contain several crystallites, so particle sizes are usually larger than Scherrer sizes."}}, {"@type": "Question", "name": "What is the Williamson–Hall method?", "acceptedAnswer": {"@type": "Answer", "text": "It plots β cos θ against 4 sin θ for several peaks. The slope gives the strain and the intercept gives Kλ ÷ D. The calculator draws it when you enter three or more peaks."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="Calculium home"><img src="assets/logo-header.svg" alt="Calculium" width="147" height="38"></a>
+<a class="brand" href="/" aria-label="Calculium home"><img src="assets/logo-header.svg" alt="Calculium" width="147" height="38"></a>
 <nav class="nav" aria-label="Main"><a href="school-chemistry-calculators.html">School tools</a><a href="materials-research-calculators.html" aria-current="page">Research tools</a><a href="about.html">About</a></nav>
 <div class="theme"><button class="theme-btn" id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="theme-label">Theme</span></button>
 <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
@@ -43,10 +42,10 @@
 </div></header>
 <main id="main" style="--tc:var(--t-xrd)">
 <section class="hero band"><div class="wrap hero-grid"><div>
-<p class="crumbs"><a href="index.html">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › <a href="materials-research-calculators.html#xrd">X-ray diffraction (XRD)</a></p>
+<p class="crumbs"><a href="/">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › <a href="materials-research-calculators.html#xrd">X-ray diffraction (XRD)</a></p>
 <h1>Scherrer Equation Calculator for XRD Crystallite Size</h1>
-<p>Paste your XRD peak positions and widths. Get the crystallite size for each peak and the average, with dislocation density, microstrain and a Williamson–Hall check.</p>
-</div><div class="elcard" style="--tc:var(--t-xrd)" aria-hidden="true"><i><span>12</span><span>XRD</span></i><b>D</b><span>Scherrer XRD size</span><em>D = Kλ ÷ βcosθ</em></div></div></section>
+<p>Paste 2θ and full width at half maximum (FWHM) in degrees. The Debye–Scherrer equation gives an apparent crystallite size in nm for each peak. With three or more peaks, you can also check a Williamson–Hall plot.</p>
+</div><div class="elcard" style="--tc:var(--t-xrd)" aria-hidden="true"><i><span>12</span><span>XRD</span></i><b>D</b><span>Scherrer XRD size</span><em>D = Kλ ÷ (β cos θ)</em></div></div></section>
 <div class="wrap"><section class="tool" aria-label="Calculator">
 <form class="inputs" id="f" autocomplete="off">
   <div class="row">
@@ -72,22 +71,61 @@
 <div class="wrap article">
 <article>
 <h2>How to use this calculator</h2>
-<ol><li>Choose your X-ray source. Most lab diffractometers use Cu Kα (0.15406 nm).</li>
+<ol><li>Match the wavelength to your data. The default is Cu Kα₁ (0.15406 nm).</li>
 <li>Paste one peak per line: 2θ in degrees, then FWHM in degrees.</li>
 <li>If you measured a standard such as Si or LaB₆, enter its peak width to correct for the instrument.</li></ol>
 <h2>What the Scherrer equation tells you</h2>
-<p>Small crystals give broad XRD peaks, and large crystals give sharp ones. The Scherrer equation turns the peak width into the size of the crystallites, the small regions where the atoms are in perfect order. It does not measure the particle size you see in SEM or TEM, because one particle can contain many crystallites.</p>
+<p>The Scherrer equation estimates the size of coherently diffracting domains along the scattering vector. It attributes the corrected width to size. Strain and unresolved peak overlap can also broaden a peak and lower this estimate. It does not measure the particle size you see in SEM or TEM, because one particle can contain many crystallites.</p>
 <div class="formula">D = Kλ ÷ (β cos θ)</div>
 <ul><li><b>D</b>: crystallite size (same unit as λ, so nm if λ is in nm)</li><li><b>K</b>: shape factor, usually 0.9</li><li><b>λ</b>: X-ray wavelength</li><li><b>β</b>: peak width at half maximum (FWHM), in <b>radians</b></li><li><b>θ</b>: half of the 2θ peak position</li></ul>
-<h2>Worked example</h2>
-<div class="example"><p>A peak at 2θ = 35.5° has FWHM = 0.45°, measured with Cu Kα.</p>
+<h2>Crystallite size from one XRD peak</h2>
+<div class="example"><p>A peak at 2θ = 35.5° has FWHM = 0.45°, measured with Cu Kα₁. Use K = 0.9 and leave instrument broadening blank for this first calculation.</p>
 <ul><li>θ = 17.75°, cos θ = 0.9524</li><li>β = 0.45 × π ÷ 180 = 7.854 × 10⁻³ rad</li><li>D = 0.9 × 0.15406 ÷ (7.854 × 10⁻³ × 0.9524) = <b>18.5 nm</b></li></ul></div>
 <h2>How to get FWHM from Origin</h2>
 <p>Use Analysis → Peaks and Baseline → Peak Analyzer (or Quick Fit). Fit each peak with a Gaussian, Lorentzian or pseudo-Voigt shape, then read the FWHM column. Use the same peak shape for every sample you compare.</p>
+<h2>How instrument broadening changes the result</h2>
+<p>Try the same 35.5° peak with an instrumental FWHM of 0.15° measured near the sample peak. Keep the wavelength and shape factor fixed.</p>
+<div class="example"><ul><li><b>Uncorrected</b> · 0.450° gives 18.5 nm.</li>
+<li><b>Gaussian</b> · √(0.450² − 0.150²) = 0.4243°, giving 19.7 nm.</li>
+<li><b>Lorentzian</b> · 0.450 − 0.150 = 0.300°, giving 27.8 nm.</li></ul></div>
+<div class="example" id="width-demo" hidden>
+<label for="instrument-width"><b>Compare corrections for the 35.5° example</b></label>
+<p>Move the standard width while the sample FWHM stays at 0.45°. All widths are in degrees of 2θ.</p>
+<input type="range" id="instrument-width" min="0" max="0.45" value="0.15" step="0.01" style="width:100%">
+<output id="width-comparison" for="instrument-width" style="display:block;font-variant-numeric:tabular-nums"></output>
+</div>
+<script>
+(function () {
+  const slider = document.getElementById('instrument-width');
+  const output = document.getElementById('width-comparison');
+  function compare() {
+    const standard = Number(slider.value);
+    const observed = 0.45;
+    const size = width => (0.9 * 0.15406 / (width * Math.PI / 180 * Math.cos(17.75 * Math.PI / 180))).toFixed(1);
+    const prefix = 'Standard ' + standard.toFixed(2) + '° · ';
+    if (standard >= observed) {
+      output.textContent = prefix + 'No resolved sample broadening. A finite size cannot be estimated.';
+      return;
+    }
+    output.textContent = prefix + 'Gaussian ' + size(Math.sqrt(observed ** 2 - standard ** 2)) +
+      ' nm · Lorentzian ' + size(observed - standard) + ' nm' +
+      (standard >= 0.40 ? '. Widths are close. Small measurement errors can change these estimates sharply.' : '');
+  }
+  slider.addEventListener('input', compare);
+  compare();
+  document.getElementById('width-demo').hidden = false;
+})();
+</script>
+
+<p>The profile assumption alone changes the estimate by 8.1 nm between the two corrections. Choose the correction from the measured peak shape. For mixed profiles or an instrument width that varies substantially with angle, use profile fitting with a measured instrumental function. A single correction for all peaks is an approximation.</p>
+<h2>Reading the five-peak Williamson–Hall example</h2>
+<p>With the example peaks and no instrument correction, the mean Scherrer size is <strong>18.0 nm</strong>. Fitting β cos θ against 4 sin θ gives an intercept near 0.00624 and a size of <strong>22.2 nm</strong>. The fit assigns part of the broadening to strain. Use separate fits for separate phases and inspect the scatter before interpreting the slope.</p>
+<p>The per-peak quantities 1/D² and β/(4 tan θ) are model estimates. A single width cannot independently measure size, dislocation density and strain. For plane spacing alone, use the <a href="bragg-law-calculator.html">Bragg’s law calculator</a>.</p>
+<p>Method reference · <a href="https://journals.iucr.org/paper?buy=yes&amp;cnor=a16745">Langford and Wilson on Scherrer constants and apparent size</a>, Journal of Applied Crystallography (1978).</p>
 <h2>Mistakes reviewers spot</h2>
-<ul><li>Using 2θ instead of θ in cos θ.</li><li>Leaving β in degrees instead of radians.</li><li>Ignoring instrument broadening for crystallites larger than about 50 nm.</li><li>Reporting sizes above about 100 nm, where the method is no longer reliable.</li></ul>
+<ul><li>Using 2θ instead of θ in cos θ.</li><li>Leaving β in degrees instead of radians.</li><li>Using a standard measured with different optics or scan settings.</li><li>Quoting a precise size when the sample and standard widths agree within experimental uncertainty.</li></ul>
 <h2>Frequently asked questions</h2>
-<details><summary>Which value of K should I use?</summary><p>0.9 is the usual choice and is fine for most reports. 0.89 is often used for spherical crystals and 0.94 for cubic ones. Whatever you choose, state it in your methods.</p></details><details><summary>Why is the size different for each peak?</summary><p>Crystals are not always the same size in every direction, and strain broadens some peaks more than others. Report the average of several strong peaks, or use the Williamson–Hall plot to separate size from strain.</p></details><details><summary>Is crystallite size the same as particle size?</summary><p>No. A particle seen in SEM or TEM may contain several crystallites, so particle sizes are usually larger than Scherrer sizes.</p></details><details><summary>What is the Williamson–Hall method?</summary><p>It plots β cos θ against 4 sin θ for several peaks. The slope gives the strain and the intercept gives Kλ ÷ D. The calculator draws it when you enter three or more peaks.</p></details>
+<details><summary>Which value of K should I use?</summary><p>K = 0.9 is a common estimate. The appropriate value depends on domain shape, reflection and how the width is defined. Report K and the width convention with your result.</p></details><details><summary>Why is the size different for each peak?</summary><p>Crystals are not always the same size in every direction, and strain broadens some peaks more than others. Report the average of several strong peaks, or use the Williamson–Hall plot to separate size from strain.</p></details><details><summary>Is crystallite size the same as particle size?</summary><p>No. A particle seen in SEM or TEM may contain several crystallites, so particle sizes are usually larger than Scherrer sizes.</p></details><details><summary>What is the Williamson–Hall method?</summary><p>It plots β cos θ against 4 sin θ for several peaks. The slope gives the strain and the intercept gives Kλ ÷ D. The calculator draws it when you enter three or more peaks.</p></details>
 </article>
 <aside><div class="card">
 <h2>About this tool</h2>
