@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tauc Plot Band Gap Calculator from UV-Vis and DRS Data</title>
+<title>Tauc Plot Calculator for UV–Vis and DRS Band Gaps</title>
 <script>(function(){try{var t=localStorage.getItem('calculium-theme');if(t==='light'||t==='dark'||t==='sepia')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
-<meta name="claude:search" content="A free tauc band gap calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. A navy graph-paper title band with a periodic-table element card, a white calculator panel with pink results, and a rainbow universal-indicator stripe under the header.">
-<meta name="description" content="Paste UV-Vis absorbance or diffuse reflectance data. Get the Tauc plot, Kubelka–Munk conversion, an automatic linear fit and the band gap in eV.">
+<meta name="description" content="Paste wavelength and absorbance or reflectance data. Fit direct or indirect Tauc plots, set the energy range and estimate the optical band gap in eV.">
 <link rel="canonical" href="https://muhammadamjadsci-coder.github.io/tauc-plot-band-gap-calculator.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Muhammad Amjad">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calculium">
-<meta property="og:title" content="Tauc Plot Band Gap Calculator from UV-Vis and DRS Data">
-<meta property="og:description" content="Paste UV-Vis absorbance or diffuse reflectance data. Get the Tauc plot, Kubelka–Munk conversion, an automatic linear fit and the band gap in eV.">
+<meta property="og:title" content="Tauc Plot Calculator for UV–Vis and DRS Band Gaps">
+<meta property="og:description" content="Paste wavelength and absorbance or reflectance data. Fit direct or indirect Tauc plots, set the energy range and estimate the optical band gap in eV.">
 <meta property="og:url" content="https://muhammadamjadsci-coder.github.io/tauc-plot-band-gap-calculator.html">
 <meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -26,12 +25,12 @@
 <link rel="preload" href="assets/fonts/atkinson-next-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tauc Plot Band Gap Calculator", "url": "https://muhammadamjadsci-coder.github.io/tauc-plot-band-gap-calculator.html", "description": "Paste UV-Vis absorbance or diffuse reflectance data. Get the Tauc plot, Kubelka–Munk conversion, an automatic linear fit and the band gap in eV.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-11"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Tauc band gap", "item": "https://muhammadamjadsci-coder.github.io/tauc-plot-band-gap-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I use a direct or indirect Tauc plot?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the electronic structure of your material, not on which plot looks better. Check what well-cited papers use for the same material, use that, and state it. Some papers show both."}}, {"@type": "Question", "name": "Why is my band gap different from the literature?", "acceptedAnswer": {"@type": "Answer", "text": "Particle size, doping, defects, phase mixtures and the chosen fit range all shift the value. Differences of 0.1 to 0.2 eV are common."}}, {"@type": "Question", "name": "Does the height of the y-axis matter?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only where the line meets the x-axis matters, so constant factors such as film thickness or path length do not change Eg."}}, {"@type": "Question", "name": "Can I use absorbance for powders?", "acceptedAnswer": {"@type": "Answer", "text": "Diffuse reflectance with the Kubelka–Munk function is better for powders. Absorbance of a powder suspension works for a rough estimate."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tauc Plot Band Gap Calculator", "url": "https://muhammadamjadsci-coder.github.io/tauc-plot-band-gap-calculator.html", "description": "Paste wavelength and absorbance or reflectance data. Fit direct or indirect Tauc plots, set the energy range and estimate the optical band gap in eV.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-25"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Tauc band gap", "item": "https://muhammadamjadsci-coder.github.io/tauc-plot-band-gap-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I use a direct or indirect Tauc plot?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the electronic structure of your material, not on which plot looks better. Check what well-cited papers use for the same material, use that, and state it. Some papers show both."}}, {"@type": "Question", "name": "Why is my band gap different from the literature?", "acceptedAnswer": {"@type": "Answer", "text": "Particle size, doping, defects, phase mixtures and the chosen fit range all shift the value. Differences of 0.1 to 0.2 eV are common."}}, {"@type": "Question", "name": "Does the height of the y-axis matter?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only where the line meets the x-axis matters, so constant factors such as film thickness or path length do not change Eg."}}, {"@type": "Question", "name": "Can I use absorbance for powders?", "acceptedAnswer": {"@type": "Answer", "text": "Diffuse reflectance with the Kubelka–Munk function is better for powders. Absorbance of a powder suspension works for a rough estimate."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="Calculium home"><img src="assets/logo-header.svg" alt="Calculium" width="147" height="38"></a>
+<a class="brand" href="/" aria-label="Calculium home"><img src="assets/logo-header.svg" alt="Calculium" width="147" height="38"></a>
 <nav class="nav" aria-label="Main"><a href="school-chemistry-calculators.html">School tools</a><a href="materials-research-calculators.html" aria-current="page">Research tools</a><a href="about.html">About</a></nav>
 <div class="theme"><button class="theme-btn" id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="theme-label">Theme</span></button>
 <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
@@ -43,9 +42,9 @@
 </div></header>
 <main id="main" style="--tc:var(--t-optical)">
 <section class="hero band"><div class="wrap hero-grid"><div>
-<p class="crumbs"><a href="index.html">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › <a href="materials-research-calculators.html#optical">Optical and electronic properties</a></p>
+<p class="crumbs"><a href="/">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › <a href="materials-research-calculators.html#optical">Optical and electronic properties</a></p>
 <h1>Tauc Plot Band Gap Calculator</h1>
-<p>Paste UV-Vis absorbance or diffuse reflectance data. The tool builds the Tauc plot, finds the straight part of the edge and reads off the band gap.</p>
+<p>Paste UV-Vis absorbance or diffuse reflectance data. Compare an automatic fit with a range you choose and estimate the optical band gap from the intercept.</p>
 </div><div class="elcard" style="--tc:var(--t-optical)" aria-hidden="true"><i><span>14</span><span>Optical</span></i><b>E<sub>g</sub></b><span>Tauc band gap</span><em>(αhν)<sup>n</sup> vs hν</em></div></div></section>
 <div class="wrap"><section class="tool" aria-label="Calculator">
 <form class="inputs" id="f" autocomplete="off">
@@ -83,13 +82,17 @@
 <li>Choose direct or indirect transition. Use the same choice as the literature on your material, and state it.</li>
 <li>Leave the fit range empty for an automatic fit, or type your own range in eV.</li></ol>
 <h2>What a band gap is</h2>
-<p>Think of a staircase where the electron must jump one big step. The band gap is the height of that step: the smallest photon energy that can lift an electron from the valence band to the conduction band. Light with less energy than the gap passes through; light with more energy is absorbed. That is why the absorbance rises sharply at the "edge".</p>
+<p>The optical absorption edge is where absorption increases as photon energy rises. Defects, multiple phases or scattering can change the apparent edge. A Tauc fit estimates a transition energy under a chosen model.</p>
 <h2>The Tauc method</h2>
 <div class="formula">(αhν)<sup>p</sup> = A(hν − E<sub>g</sub>) &nbsp;&nbsp; p = 2 for direct, ½ for indirect allowed</div>
 <div class="formula">hν (eV) = 1239.84 ÷ λ (nm) &nbsp;&nbsp; F(R) = (1 − R)² ÷ 2R</div>
-<p>Plot (αhν)<sup>p</sup> against hν. The steep part of the curve is a straight line. Extend that line down to the x-axis: where it crosses is E<sub>g</sub>. For powders measured by diffuse reflectance, the Kubelka–Munk value F(R) stands in for α.</p>
+<p>Plot (αhν)<sup>p</sup> against hν. Identify an approximately linear region near the absorption edge. Extend that line down to the x-axis: where it crosses is E<sub>g</sub>. For powders measured by diffuse reflectance, the Kubelka–Munk value F(R) stands in for α.</p>
 <h2>Quick estimate</h2>
-<div class="example"><p>An absorption edge at 387 nm gives E<sub>g</sub> = 1239.84 ÷ 387 = <b>3.20 eV</b>. This is a quick check. Use the Tauc plot for a value you publish.</p></div>
+<div class="example"><p>A wavelength of 387 nm corresponds to a photon energy of 1239.84 ÷ 387 = 3.20 eV. This conversion alone does not establish the optical gap.</p></div>
+<h2>How to check the Tauc plot intercept</h2>
+<p>For an illustrative fit y = 2.50E − 7.75, the x-intercept is −b/m = 7.75/2.50 = <strong>3.10 eV</strong>. Move each fit boundary slightly and compare the intercepts. If they shift substantially, show the range and explain how you selected the edge.</p>
+<p>With diffuse reflectance, 40% means R = 0.40, giving F(R) = 0.45. The Kubelka–Munk approximation assumes an optically thick, diffusely scattering sample with roughly constant scattering over the fitted interval.</p>
+<p>For a further estimate, enter the gap in the <a href="band-edge-potential-calculator.html">band edge potential calculator</a>. For interpretation, see <a href="https://doi.org/10.1021/acs.jpclett.8b02892">Makuła, Pacia and Macyk on UV–Vis analysis of modified photocatalysts</a> (2018).</p>
 <h2>Mistakes to avoid</h2>
 <ul><li>Fitting the slow tail below the edge instead of the steep part.</li><li>Using percent reflectance as if it were 0 to 1. Choose the right option.</li><li>Choosing direct or indirect only because it gives a nicer number.</li></ul>
 <h2>Frequently asked questions</h2>
