@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photocatalytic Degradation Calculator: % Removal and k</title>
+<title>Photocatalytic Degradation Calculator for Rate Constant k</title>
 <script>(function(){try{var t=localStorage.getItem('calculium-theme');if(t==='light'||t==='dark'||t==='sepia')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
-<meta name="claude:search" content="A free photocatalytic degradation calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. A navy graph-paper title band with a periodic-table element card, a white calculator panel with pink results, and a rainbow universal-indicator stripe under the header.">
-<meta name="description" content="Paste time and concentration data for one or more catalysts. Get % degradation, pseudo-first-order rate constant k, R², half-life and plots. Free.">
+<meta name="description" content="Calculate percentage removal, apparent first-order rate constant, R² and half-life from concentration or absorbance data. Compare multiple catalysts over time.">
 <link rel="canonical" href="https://muhammadamjadsci-coder.github.io/photocatalytic-degradation-calculator.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Muhammad Amjad">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calculium">
-<meta property="og:title" content="Photocatalytic Degradation Calculator: % Removal and k">
-<meta property="og:description" content="Paste time and concentration data for one or more catalysts. Get % degradation, pseudo-first-order rate constant k, R², half-life and plots. Free.">
+<meta property="og:title" content="Photocatalytic Degradation Calculator for Rate Constant k">
+<meta property="og:description" content="Calculate percentage removal, apparent first-order rate constant, R² and half-life from concentration or absorbance data. Compare multiple catalysts over time.">
 <meta property="og:url" content="https://muhammadamjadsci-coder.github.io/photocatalytic-degradation-calculator.html">
 <meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -26,12 +25,12 @@
 <link rel="preload" href="assets/fonts/atkinson-next-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Photocatalytic Degradation Calculator", "url": "https://muhammadamjadsci-coder.github.io/photocatalytic-degradation-calculator.html", "description": "Paste time and concentration data for one or more catalysts. Get % degradation, pseudo-first-order rate constant k, R², half-life and plots. Free.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-11"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Photocatalytic degradation", "item": "https://muhammadamjadsci-coder.github.io/photocatalytic-degradation-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why plot ln(C₀/C) and not C?", "acceptedAnswer": {"@type": "Answer", "text": "For a first-order reaction, C falls along a curve, but ln(C₀/C) rises along a straight line. A straight line is easy to fit, and its slope is k."}}, {"@type": "Question", "name": "Should the fitted line pass through zero?", "acceptedAnswer": {"@type": "Answer", "text": "In theory, yes. Small intercepts are normal. A large intercept often means fast early adsorption or a wrong C₀."}}, {"@type": "Question", "name": "What if R² is low?", "acceptedAnswer": {"@type": "Answer", "text": "The reaction may not be first order over the whole time. Check the second table, which compares zero-, first- and second-order fits, or fit only the early part of the data."}}, {"@type": "Question", "name": "Can I use absorbance instead of concentration?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for % degradation and k, because absorbance is proportional to concentration (Beer–Lambert law). Second-order k needs real concentrations."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Photocatalytic Degradation Calculator", "url": "https://muhammadamjadsci-coder.github.io/photocatalytic-degradation-calculator.html", "description": "Calculate percentage removal, apparent first-order rate constant, R² and half-life from concentration or absorbance data. Compare multiple catalysts over time.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-25"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Photocatalytic degradation", "item": "https://muhammadamjadsci-coder.github.io/photocatalytic-degradation-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why plot ln(C₀/C) and not C?", "acceptedAnswer": {"@type": "Answer", "text": "For a first-order reaction, C falls along a curve, but ln(C₀/C) rises along a straight line. A straight line is easy to fit, and its slope is k."}}, {"@type": "Question", "name": "Should the fitted line pass through zero?", "acceptedAnswer": {"@type": "Answer", "text": "In theory, yes. Small intercepts are normal. A large intercept often means fast early adsorption or a wrong C₀."}}, {"@type": "Question", "name": "What if R² is low?", "acceptedAnswer": {"@type": "Answer", "text": "The reaction may not be first order over the whole time. Check the second table, which compares zero-, first- and second-order fits, or fit only the early part of the data."}}, {"@type": "Question", "name": "Can I use absorbance instead of concentration?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for % degradation and k, because absorbance is proportional to concentration (Beer–Lambert law). Second-order k needs real concentrations."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="Calculium home"><img src="assets/logo-header.svg" alt="Calculium" width="147" height="38"></a>
+<a class="brand" href="/" aria-label="Calculium home"><img src="assets/logo-header.svg" alt="Calculium" width="147" height="38"></a>
 <nav class="nav" aria-label="Main"><a href="school-chemistry-calculators.html">School tools</a><a href="materials-research-calculators.html" aria-current="page">Research tools</a><a href="about.html">About</a></nav>
 <div class="theme"><button class="theme-btn" id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="theme-label">Theme</span></button>
 <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
@@ -43,7 +42,7 @@
 </div></header>
 <main id="main" style="--tc:var(--t-photo)">
 <section class="hero band"><div class="wrap hero-grid"><div>
-<p class="crumbs"><a href="index.html">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › <a href="materials-research-calculators.html#photo">Photocatalysis and adsorption</a></p>
+<p class="crumbs"><a href="/">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › <a href="materials-research-calculators.html#photo">Photocatalysis and adsorption</a></p>
 <h1>Photocatalytic Degradation Calculator</h1>
 <p>Paste time and concentration data for one or more catalysts. Get % degradation, the pseudo-first-order rate constant k, R², half-life and ready plots.</p>
 </div><div class="elcard" style="--tc:var(--t-photo)" aria-hidden="true"><i><span>18</span><span>Photocatalysis</span></i><b>k</b><span>Photocatalytic degradation</span><em>ln(C₀/C) = kt</em></div></div></section>
@@ -76,12 +75,16 @@
 <h2>The formulas</h2>
 <div class="formula">Degradation (%) = (C₀ − C) ÷ C₀ × 100</div>
 <div class="formula">ln(C₀/C) = k t &nbsp;&nbsp; t½ = ln 2 ÷ k</div>
-<p>At low dye concentrations, most photocatalytic reactions follow pseudo-first-order kinetics (the Langmuir–Hinshelwood model simplified). A plot of ln(C₀/C) against time is a straight line, and its slope is the rate constant k.</p>
+<p>If the data follow a pseudo-first-order model, ln(C₀/C) increases linearly with time. Its slope gives the apparent rate constant k over the fitted interval.</p>
 <h2>Worked example</h2>
 <div class="example"><p>In the sample data, the dye concentration with the composite falls from 10.00 to 1.06 mg/L in 90 min.</p>
 <ul><li>Degradation = (10.00 − 1.06) ÷ 10.00 × 100 = <b>89.4%</b></li><li>The slope of ln(C₀/C) against t gives k ≈ 0.025 min⁻¹</li><li>t½ = 0.693 ÷ 0.025 ≈ 28 min</li></ul></div>
 <h2>Built-in data checks</h2>
-<p>Before you write up results, the calculator checks three things. It flags any point where the concentration goes up. It warns when R² is below 0.95. And when you compare several catalysts, it checks that the order by rate constant matches the order by % removal. A mismatch nearly always means a typing or reading error in one column.</p>
+<p>Before you write up results, the calculator checks three things. It flags any point where the concentration goes up. It warns when R² is below 0.95. And when you compare several catalysts, it checks that the order by rate constant matches the order by % removal. A mismatch can reflect different kinetic regimes, different time windows or data entry errors. Check the original curves before changing values.</p>
+<h2>Dark adsorption versus removal under light</h2>
+<div class="example"><p>A solution starts at 10 mg/L, reaches 8 mg/L in the dark and falls to 2 mg/L under illumination. Dark uptake accounts for 20% of the initial concentration. With light-on as time zero, removal under illumination is (8 − 2)/8 × 100 = <b>75%</b>. Overall removal is 80%.</p></div>
+<p>Use 8 mg/L for the first row of the kinetic fit. If you use absorbance, verify a linear calibration and account for scattering and spectral overlap. Colour loss alone cannot establish mineralisation. Use a photolysis control to estimate loss without catalyst.</p>
+<p>To express dark uptake as mg per gram of catalyst, use the <a href="adsorption-isotherm-kinetics-calculator.html">adsorption capacity calculator</a> with the solution volume and dry mass.</p>
 <h2>Reporting tips</h2>
 <ul><li>Report k together with R² and the time range used.</li><li>Run a blank without catalyst (photolysis) and a dark run (adsorption only).</li><li>Compare catalysts only at the same dose, dye concentration, pH and light source.</li></ul>
 <h2>Frequently asked questions</h2>
