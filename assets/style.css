@@ -556,3 +556,29 @@ footer::before{height:2px}
  .btns .btn{width:100%}
  .foot{grid-template-columns:1fr}
 }
+
+/* Keep matches close to the search input, without moving the input as the query changes. */
+@media(max-width:860px){
+ .home-hero::after{background-size:auto 380px;opacity:.48}
+ .home-hero:has(#find:not(:placeholder-shown)) :is(.demo,.find p),
+ .home-hero:has(#find:not(:placeholder-shown))::after{display:none}
+ .home-hero:has(#find:not(:placeholder-shown)){padding-bottom:18px}
+}
+#main:has(#find:not(:placeholder-shown)) #ptable .pt-head{padding-top:10px}
+#main:has(#find:not(:placeholder-shown)) #ptable :is(.pt-head>div:first-child,.block-h h3){
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+#main:has(#find:not(:placeholder-shown)) #ptable .legend{margin:0;flex-wrap:nowrap;overflow-x:auto;padding:5px 4px;scrollbar-width:thin}
+#main:has(#find:not(:placeholder-shown)) #ptable .legend button{flex:none}
+#main:has(#find:not(:placeholder-shown)) #ptable .block{display:flex;flex-direction:column;margin-top:12px}
+#main:has(#find:not(:placeholder-shown)) #ptable .block[hidden]{display:none}
+#main:has(#find:not(:placeholder-shown)) #ptable .block-h{order:2;margin:10px 0 0}
+#main:has(#find:not(:placeholder-shown)) #ptable .block>p{display:none}
+@media(max-width:700px){
+ #main:has(#find:not(:placeholder-shown)) #ptable .tiles{grid-template-columns:minmax(0,1fr)}
+ #main:has(#find:not(:placeholder-shown)) #ptable .tile:not([hidden]){display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;column-gap:12px;min-height:0;padding:14px}
+ #main:has(#find:not(:placeholder-shown)) #ptable .tile b{grid-column:1;grid-row:1/4;font-size:30px;text-align:center;margin:0}
+ #main:has(#find:not(:placeholder-shown)) #ptable .tile i{margin-bottom:5px}
+ #main:has(#find:not(:placeholder-shown)) #ptable .tile small{margin:4px 0 0}
+ #main:has(#find:not(:placeholder-shown)) #ptable .tile .eq{grid-column:1/-1;margin-top:9px;padding-top:7px}
+}
