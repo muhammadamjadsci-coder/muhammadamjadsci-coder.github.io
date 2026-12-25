@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Specific Capacitance Calculator and Formula (GCD, CV)</title>
+<title>Specific Capacitance Calculator from GCD and CV (F/g)</title>
 <script>(function(){try{var t=localStorage.getItem('calculium-theme');if(t==='light'||t==='dark'||t==='sepia')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
-<meta name="claude:search" content="A free specific capacitance calculator page for chemistry students and researchers. You type values into a form and the large result appears beside it with step-by-step working, followed by an explanation, worked example and FAQ. A navy graph-paper title band with a periodic-table element card, a white calculator panel with pink results, and a rainbow universal-indicator stripe under the header.">
-<meta name="description" content="Calculate specific capacitance in F/g from GCD discharge time or CV loop area, with the formula and steps. Also capacity, energy and power density.">
+<meta name="description" content="Calculate specific capacitance in F/g from discharge time or CV loop area. Check the IR drop, mass basis, scan rate and energy density with worked examples.">
 <link rel="canonical" href="https://muhammadamjadsci-coder.github.io/specific-capacitance-calculator.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Muhammad Amjad">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calculium">
-<meta property="og:title" content="Specific Capacitance Calculator and Formula (GCD, CV)">
-<meta property="og:description" content="Calculate specific capacitance in F/g from GCD discharge time or CV loop area, with the formula and steps. Also capacity, energy and power density.">
+<meta property="og:title" content="Specific Capacitance Calculator from GCD and CV (F/g)">
+<meta property="og:description" content="Calculate specific capacitance in F/g from discharge time or CV loop area. Check the IR drop, mass basis, scan rate and energy density with worked examples.">
 <meta property="og:url" content="https://muhammadamjadsci-coder.github.io/specific-capacitance-calculator.html">
 <meta property="og:image" content="https://muhammadamjadsci-coder.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -26,12 +25,12 @@
 <link rel="preload" href="assets/fonts/atkinson-next-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Specific Capacitance Calculator (GCD and CV)", "url": "https://muhammadamjadsci-coder.github.io/specific-capacitance-calculator.html", "description": "Calculate specific capacitance in F/g from GCD discharge time or CV loop area, with the formula and steps. Also capacity, energy and power density.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-11"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Specific capacitance", "item": "https://muhammadamjadsci-coder.github.io/specific-capacitance-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does capacitance fall at higher current density?", "acceptedAnswer": {"@type": "Answer", "text": "At high current, ions have less time to reach the inner surface and pores of the material, so less of it takes part. The percentage kept is called rate capability."}}, {"@type": "Question", "name": "Why do GCD and CV give different values?", "acceptedAnswer": {"@type": "Answer", "text": "They measure under different conditions (constant current versus a sweeping potential), and the CV value depends strongly on scan rate. Compare like with like."}}, {"@type": "Question", "name": "How do I go from a symmetric device to one electrode?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the cell specific capacitance (based on the total mass of both electrodes) by 4. The calculator shows this column when you choose a two-electrode set-up."}}, {"@type": "Question", "name": "Should I report energy density from a three-electrode test?", "acceptedAnswer": {"@type": "Answer", "text": "It is often done, but energy and power density belong to a full device. Many reviewers ask for them from a two-electrode cell."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Specific Capacitance Calculator (GCD and CV)", "url": "https://muhammadamjadsci-coder.github.io/specific-capacitance-calculator.html", "description": "Calculate specific capacitance in F/g from discharge time or CV loop area. Check the IR drop, mass basis, scan rate and energy density with worked examples.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Amjad", "url": "https://muhammadamjadsci-coder.github.io/about.html"}, "dateModified": "2026-12-25"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculium", "item": "https://muhammadamjadsci-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Materials research lab", "item": "https://muhammadamjadsci-coder.github.io/materials-research-calculators.html"}, {"@type": "ListItem", "position": 3, "name": "Specific capacitance", "item": "https://muhammadamjadsci-coder.github.io/specific-capacitance-calculator.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does capacitance fall at higher current density?", "acceptedAnswer": {"@type": "Answer", "text": "At high current, ions have less time to reach the inner surface and pores of the material, so less of it takes part. The percentage kept is called rate capability."}}, {"@type": "Question", "name": "Why do GCD and CV give different values?", "acceptedAnswer": {"@type": "Answer", "text": "They measure under different conditions (constant current versus a sweeping potential), and the CV value depends strongly on scan rate. Compare like with like."}}, {"@type": "Question", "name": "How do I go from a symmetric device to one electrode?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the cell specific capacitance (based on the total mass of both electrodes) by 4. The calculator shows this column when you choose a two-electrode set-up."}}, {"@type": "Question", "name": "Should I report energy density from a three-electrode test?", "acceptedAnswer": {"@type": "Answer", "text": "It is often done, but energy and power density belong to a full device. Many reviewers ask for them from a two-electrode cell."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="Calculium home"><img src="assets/logo-header.svg" alt="Calculium" width="147" height="38"></a>
+<a class="brand" href="/" aria-label="Calculium home"><img src="assets/logo-header.svg" alt="Calculium" width="147" height="38"></a>
 <nav class="nav" aria-label="Main"><a href="school-chemistry-calculators.html">School tools</a><a href="materials-research-calculators.html" aria-current="page">Research tools</a><a href="about.html">About</a></nav>
 <div class="theme"><button class="theme-btn" id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="theme-label">Theme</span></button>
 <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
@@ -43,7 +42,7 @@
 </div></header>
 <main id="main" style="--tc:var(--t-echem)">
 <section class="hero band"><div class="wrap hero-grid"><div>
-<p class="crumbs"><a href="index.html">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › <a href="materials-research-calculators.html#echem">Electrochemistry and energy storage</a></p>
+<p class="crumbs"><a href="/">Calculium</a> › <a href="materials-research-calculators.html">Materials research lab</a> › <a href="materials-research-calculators.html#echem">Electrochemistry and energy storage</a></p>
 <h1>Specific Capacitance Calculator (GCD and CV)</h1>
 <p>Calculate specific capacitance in F/g from galvanostatic charge–discharge or cyclic voltammetry data, plus capacity, energy density, power density and rate capability.</p>
 </div><div class="elcard" style="--tc:var(--t-echem)" aria-hidden="true"><i><span>16</span><span>Electrochem</span></i><b>C<sub>s</sub></b><span>Specific capacitance</span><em>IΔt ÷ mΔV</em></div></div></section>
@@ -97,6 +96,13 @@
 <h2>Worked example</h2>
 <div class="example"><p>An electrode discharges in 300 s at 1 A/g over a 0.5 V window.</p>
 <ul><li>C = 1 × 300 ÷ 0.5 = <b>600 F/g</b></li><li>E = 0.5 × 600 × 0.5² ÷ 3.6 = 20.8 Wh/kg</li><li>P = 20.8 × 3600 ÷ 300 = 250 W/kg</li></ul></div>
+<h2>How to calculate F/g from a CV loop</h2>
+<div class="example"><p>Suppose the enclosed area of one complete CV loop is 0.0040 A·V. The active mass is 2.0 mg, the scan rate is 10 mV/s and the window is 0.50 V. Convert the mass to 0.0020 g and the rate to 0.010 V/s.</p>
+<p><strong>0.0040 ÷ (2 × 0.0020 × 0.010 × 0.50) = 200 F/g.</strong></p></div>
+<p>The factor of two accounts for the forward and reverse scans. A single branch needs a different convention. Check whether your software exports the whole loop area or an integral for one branch.</p>
+<h2>Which mass goes into the GCD equation?</h2>
+<p>For a working electrode in a three-electrode test, state the mass used for that electrode. For a full cell normalised by active material, include both electrodes and use the cell voltage. A single-electrode energy estimate cannot be reported as measured device energy. For a nonlinear discharge, integrate voltage over discharged charge to estimate energy.</p>
+<p>Measuring current at multiple scan rates? Use the <a href="cv-b-value-calculator.html">CV b-value calculator</a> to examine the scan-rate dependence separately.</p>
 <h2>Capacitive or battery-type?</h2>
 <p>A true capacitor gives a straight, triangle-shaped discharge curve. Many metal oxides and ferrites show a curved plateau instead, because they store charge by redox reactions like a battery. For these, F/g can mislead; report specific capacity in mAh/g (also in the results table) and say which you used.</p>
 <h2>Mistakes reviewers spot</h2>
